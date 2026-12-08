@@ -1,1 +1,367 @@
-GALUH BUTUT
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Wedding of Andin & Kaswal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a227;
+    --gold-light: #e8d48b;
+    --cream: #faf6ee;
+    --sogan: #4a3728;
+    --green: #6b7c4a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    color: var(--sogan);
+    overflow-x: hidden;
+  }
+  h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+
+  /* ===== COVER SCREEN ===== */
+  #cover {
+    position: fixed; inset: 0; z-index: 999;
+    background: linear-gradient(160deg, #2e3b1f 0%, #4a5a2e 40%, #6b7c4a 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 2rem;
+    transition: opacity 1s ease, visibility 1s;
+  }
+  #cover.hidden { opacity: 0; visibility: hidden; }
+  .ornament-frame {
+    border: 2px solid var(--gold-light);
+    padding: 3rem 2rem;
+    max-width: 420px;
+    position: relative;
+    background: rgba(0,0,0,0.15);
+    backdrop-filter: blur(2px);
+  }
+  .ornament-frame::before, .ornament-frame::after {
+    content: '❦';
+    position: absolute;
+    color: var(--gold-light);
+    font-size: 1.5rem;
+  }
+  .ornament-frame::before { top: -0.8rem; left: 50%; transform: translateX(-50%); background: #4a5a2e; padding: 0 0.5rem; }
+  .ornament-frame::after { bottom: -0.8rem; left: 50%; transform: translateX(-50%); background: #4a5a2e; padding: 0 0.5rem; }
+  #cover .subtitle { color: var(--gold-light); letter-spacing: 4px; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 1.5rem; }
+  #cover h1 { color: #fff; font-size: 2.4rem; line-height: 1.2; margin-bottom: 0.5rem; }
+  #cover .amp { color: var(--gold-light); font-style: italic; display: block; font-size: 1.6rem; margin: 0.3rem 0; }
+  #cover .date { color: var(--gold-light); letter-spacing: 2px; font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+  #cover .guest-label { color: rgba(255,255,255,0.7); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; }
+  #cover .guest-name { color: #fff; font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; margin: 0.3rem 0 2rem; }
+  #open-btn {
+    background: transparent; border: 1px solid var(--gold-light);
+    color: var(--gold-light); padding: 0.8rem 2.5rem;
+    letter-spacing: 3px; font-size: 0.75rem; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s;
+  }
+  #open-btn:hover { background: var(--gold-light); color: #2e3b1f; }
+
+  /* ===== MAIN CONTENT ===== */
+  #main { opacity: 0; transition: opacity 1s ease 0.3s; }
+  #main.visible { opacity: 1; }
+
+  section { padding: 4rem 1.5rem; text-align: center; max-width: 640px; margin: 0 auto; }
+  .divider { color: var(--gold); font-size: 1.2rem; margin: 1.5rem 0; letter-spacing: 8px; }
+
+  /* Hero */
+  .hero { background: var(--cream); padding-top: 5rem; }
+  .hero .bismillah { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem; color: var(--green); margin-bottom: 2rem; }
+  .hero p.quote { font-size: 0.85rem; line-height: 1.9; color: #6b5d4f; font-style: italic; }
+
+  /* Couple */
+  .couple { background: #fff; }
+  .couple .label { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+  .couple h2 { font-size: 2rem; margin-bottom: 0.4rem; }
+  .couple .parents { font-size: 0.8rem; color: #8a7a6a; line-height: 1.6; }
+  .couple .and { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.8rem; color: var(--gold); margin: 2rem 0; }
+
+  /* Countdown */
+  .countdown { background: var(--sogan); color: var(--cream); }
+  .countdown h2 { color: var(--gold-light); margin-bottom: 2rem; }
+  .timer { display: flex; justify-content: center; gap: 1rem; }
+  .timer .box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(201,162,39,0.4);
+    padding: 1rem 0.6rem; min-width: 68px;
+  }
+  .timer .num { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--gold-light); display: block; }
+  .timer .unit { font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+
+  /* Events */
+  .events h2 { margin-bottom: 2rem; }
+  .event-card {
+    border: 1px solid var(--gold-light);
+    padding: 2rem 1.5rem; margin-bottom: 1.5rem;
+    background: #fff;
+  }
+  .event-card h3 { color: var(--gold); font-size: 1.4rem; margin-bottom: 0.8rem; }
+  .event-card .day { font-weight: 500; font-size: 0.9rem; }
+  .event-card .time { font-size: 0.85rem; color: #8a7a6a; margin: 0.3rem 0; }
+  .event-card .venue { font-size: 0.85rem; line-height: 1.6; margin-top: 0.6rem; }
+  .map-btn {
+    display: inline-block; margin-top: 1rem;
+    border: 1px solid var(--gold); color: var(--gold);
+    padding: 0.5rem 1.5rem; font-size: 0.7rem;
+    letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; transition: all 0.3s;
+  }
+  .map-btn:hover { background: var(--gold); color: #fff; }
+
+  /* Love Story */
+  .story { background: #fff; }
+  .story h2 { margin-bottom: 2rem; }
+  .story-item { margin-bottom: 1.8rem; }
+  .story-item .year { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--gold); }
+  .story-item .title { font-weight: 500; font-size: 0.9rem; margin: 0.2rem 0; }
+  .story-item .desc { font-size: 0.8rem; color: #8a7a6a; line-height: 1.6; }
+
+  /* Gift */
+  .gift { background: var(--cream); }
+  .gift h2 { margin-bottom: 1rem; }
+  .gift p { font-size: 0.85rem; color: #6b5d4f; line-height: 1.8; margin-bottom: 1.5rem; }
+  .bank-card {
+    border: 1px dashed var(--gold);
+    padding: 1.5rem; margin-bottom: 1rem;
+    background: #fff;
+  }
+  .bank-card .bank-name { font-weight: 500; font-size: 0.85rem; letter-spacing: 1px; }
+  .bank-card .acc-num { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--sogan); margin: 0.4rem 0; }
+  .bank-card .acc-name { font-size: 0.75rem; color: #8a7a6a; }
+  .copy-btn {
+    background: none; border: none; color: var(--gold);
+    font-size: 0.7rem; letter-spacing: 1px; cursor: pointer;
+    text-decoration: underline; margin-top: 0.5rem;
+  }
+
+  /* RSVP */
+  .rsvp { background: #fff; }
+  .rsvp h2 { margin-bottom: 1.5rem; }
+  .rsvp form { display: flex; flex-direction: column; gap: 0.8rem; text-align: left; }
+  .rsvp input, .rsvp select, .rsvp textarea {
+    width: 100%; padding: 0.8rem;
+    border: 1px solid #ddd; background: var(--cream);
+    font-family: 'Montserrat', sans-serif; font-size: 0.85rem;
+    color: var(--sogan);
+  }
+  .rsvp textarea { min-height: 90px; resize: vertical; }
+  .rsvp button {
+    background: var(--sogan); color: var(--cream);
+    border: none; padding: 0.9rem;
+    letter-spacing: 2px; font-size: 0.75rem;
+    text-transform: uppercase; cursor: pointer;
+    transition: background 0.3s;
+  }
+  .rsvp button:hover { background: var(--gold); }
+
+  /* Closing */
+  .closing { background: var(--sogan); color: var(--cream); }
+  .closing p { font-size: 0.85rem; line-height: 1.9; color: rgba(255,255,255,0.8); }
+  .closing h2 { color: var(--gold-light); font-size: 1.8rem; margin: 1.5rem 0 0.5rem; }
+  .closing .thanks { color: var(--gold-light); font-style: italic; font-size: 0.9rem; margin-top: 1rem; }
+
+  /* Toast */
+  #toast {
+    position: fixed; bottom: 2rem; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--sogan); color: var(--cream);
+    padding: 0.7rem 1.5rem; font-size: 0.8rem;
+    opacity: 0; transition: all 0.4s; pointer-events: none; z-index: 1000;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 400px) {
+    #cover h1 { font-size: 1.9rem; }
+    .timer .box { min-width: 56px; padding: 0.8rem 0.4rem; }
+    .timer .num { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== COVER SCREEN ===== -->
+<div id="cover">
+  <div class="ornament-frame">
+    <div class="subtitle">The Wedding of</div>
+    <h1>Andin<span class="amp">&amp;</span>Kaswal</h1>
+    <div class="date">[DD . MM . YYYY]</div>
+    <div class="guest-label">Kepada Yth. Bapak/Ibu/Saudara/i</div>
+    <div class="guest-name">[Nama Tamu]</div>
+    <button id="open-btn" onclick="openInvitation()">Buka Undangan</button>
+  </div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div id="main">
+
+  <!-- Opening Quote -->
+  <section class="hero">
+    <div class="bismillah">Bismillahirrahmanirrahim</div>
+    <div class="divider">✦ ✦ ✦</div>
+    <p class="quote">
+      "Dan di antara tanda-tanda kebesaran-Nya, Dia menciptakan pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram dan penuh kasih sayang."
+      <br><br><em>(QS. Ar-Rum: 21)</em>
+    </p>
+  </section>
+
+  <!-- Couple -->
+  <section class="couple">
+    <div class="label">Mempelai Wanita</div>
+    <h2>Andin</h2>
+    <div class="parents">Putri dari<br>Bapak [Nama Ayah] &amp; Ibu [Nama Ibu]</div>
+    <div class="and">&amp;</div>
+    <div class="label">Mempelai Pria</div>
+    <h2>Kaswal</h2>
+    <div class="parents">Putra dari<br>Bapak [Nama Ayah] &amp; Ibu [Nama Ibu]</div>
+  </section>
+
+  <!-- Countdown -->
+  <section class="countdown">
+    <h2>Save the Date</h2>
+    <div class="timer">
+      <div class="box"><span class="num" id="days">00</span><span class="unit">Hari</span></div>
+      <div class="box"><span class="num" id="hours">00</span><span class="unit">Jam</span></div>
+      <div class="box"><span class="num" id="minutes">00</span><span class="unit">Menit</span></div>
+      <div class="box"><span class="num" id="seconds">00</span><span class="unit">Detik</span></div>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section class="events">
+    <h2>Rangkaian Acara</h2>
+    <div class="event-card">
+      <h3>Akad Nikah</h3>
+      <div class="day">[Hari], [Tanggal]</div>
+      <div class="time">Pukul [Waktu] WIB</div>
+      <div class="venue">[Nama Tempat]<br>[Alamat Lengkap]</div>
+      <a class="map-btn" href="https://maps.google.com/?q=[Alamat]" target="_blank">Lihat Lokasi</a>
+    </div>
+    <div class="event-card">
+      <h3>Resepsi</h3>
+      <div class="day">[Hari], [Tanggal]</div>
+      <div class="time">Pukul [Waktu] WIB</div>
+      <div class="venue">[Nama Tempat]<br>[Alamat Lengkap]</div>
+      <a class="map-btn" href="https://maps.google.com/?q=[Alamat]" target="_blank">Lihat Lokasi</a>
+    </div>
+  </section>
+
+  <!-- Love Story -->
+  <section class="story">
+    <h2>Perjalanan Kami</h2>
+    <div class="story-item">
+      <div class="year">[Tahun]</div>
+      <div class="title">Pertama Bertemu</div>
+      <div class="desc">[Cerita singkat tentang pertemuan pertama]</div>
+    </div>
+    <div class="story-item">
+      <div class="year">[Tahun]</div>
+      <div class="title">Lamaran</div>
+      <div class="desc">[Cerita singkat tentang lamaran]</div>
+    </div>
+    <div class="story-item">
+      <div class="year">[Tahun]</div>
+      <div class="title">Menikah</div>
+      <div class="desc">[Cerita singkat tentang pernikahan]</div>
+    </div>
+  </section>
+
+  <!-- Gift -->
+  <section class="gift">
+    <h2>Amplop Digital</h2>
+    <p>Kehadiran Anda adalah hadiah terbaik bagi kami. Namun jika ingin memberi tanda kasih, dapat melalui:</p>
+    <div class="bank-card">
+      <div class="bank-name">BANK [NAMA BANK]</div>
+      <div class="acc-num" id="acc1">[Nomor Rekening]</div>
+      <div class="acc-name">a.n. [Nama Pemilik Rekening]</div>
+      <button class="copy-btn" onclick="copyText('acc1')">Salin Nomor</button>
+    </div>
+    <div class="bank-card">
+      <div class="bank-name">BANK [NAMA BANK]</div>
+      <div class="acc-num" id="acc2">[Nomor Rekening]</div>
+      <div class="acc-name">a.n. [Nama Pemilik Rekening]</div>
+      <button class="copy-btn" onclick="copyText('acc2')">Salin Nomor</button>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="rsvp">
+    <h2>Konfirmasi Kehadiran</h2>
+    <form onsubmit="submitRSVP(event)">
+      <input type="text" placeholder="Nama Anda" required>
+      <select required>
+        <option value="">Konfirmasi Kehadiran</option>
+        <option value="yes">Hadir</option>
+        <option value="no">Tidak Hadir</option>
+      </select>
+      <textarea placeholder="Ucapan & Doa untuk Mempelai"></textarea>
+      <button type="submit">Kirim</button>
+    </form>
+  </section>
+
+  <!-- Closing -->
+  <section class="closing">
+    <p>Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+    <h2>Andin &amp; Kaswal</h2>
+    <p class="thanks">Terima Kasih</p>
+  </section>
+
+</div>
+
+<!-- Toast -->
+<div id="toast">Pesan terkirim! Terima kasih.</div>
+
+<script>
+  // ---- Open invitation ----
+  function openInvitation() {
+    document.getElementById('cover').classList.add('hidden');
+    document.getElementById('main').classList.add('visible');
+    document.body.style.overflow = 'auto';
+  }
+  document.body.style.overflow = 'hidden';
+
+  // ---- Countdown (EDIT the target date below) ----
+  const targetDate = new Date('[YYYY]-[MM]-[DD]T[HH]:[MM]:00').getTime();
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+    if (diff < 0) return;
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((diff % (1000 * 60)) / 1000);
+    document.getElementById('days').textContent = String(d).padStart(2,'0');
+    document.getElementById('hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('minutes').textContent = String(m).padStart(2,'0');
+    document.getElementById('seconds').textContent = String(s).padStart(2,'0');
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // ---- Copy account number ----
+  function copyText(id) {
+    const text = document.getElementById(id).textContent;
+    navigator.clipboard.writeText(text).then(() => showToast('Nomor rekening disalin!'));
+  }
+
+  // ---- RSVP submit (demo only) ----
+  function submitRSVP(e) {
+    e.preventDefault();
+    showToast('Pesan terkirim! Terima kasih.');
+    e.target.reset();
+  }
+
+  // ---- Toast helper ----
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+</script>
+</body>
+</html>
