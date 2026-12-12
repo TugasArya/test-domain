@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wedding of Qasmal & Andin</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Serif Elegan) & Plus Jakarta Sans (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS (DOMINAN MERAH & HIJAU + SENTUHAN PINK & TERRACOTTA)
+       ========================================================================== */
+    :root {
+      /* Palet dari Gambar */
+      --ivory: #f9f5eb;
+      --ivory-warm: #f3ede0;
+      --burgundy: #6b1d2f;
+      --maroon: #4a0e17;
+      --crimson: #9e1b2a;
+      --olive-dark: #4a5228;
+      --olive: #7a8253;
+      --pink-soft: #e8b4b8;
+      --terracotta: #c86b49;
+
+      /* Token Fungsional */
+      --bg-outer: #ebe4d8;
+      --bg-card: #fffdf9;
+      --text-primary: #3b1218;
+      --text-secondary: #5e4b49;
+      --text-muted: #8a7c76;
+      --border-rose: rgba(232, 180, 184, 0.55);
+      --border-burgundy: rgba(107, 29, 47, 0.18);
+      --border-olive: rgba(74, 82, 40, 0.24);
+      --shadow-soft: 0 14px 36px rgba(74, 14, 23, 0.06);
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Mobile-first App Shell */
+    .invitation-wrapper {
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: var(--ivory);
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 0 55px rgba(74, 14, 23, 0.12);
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ==========================================================================
+       2. SCROLL PROGRESS BAR & FLOATING CONTROLS
+       ========================================================================== */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 3px;
+      background: rgba(107, 29, 47, 0.1);
+      z-index: 1250;
+      pointer-events: none;
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--olive), var(--terracotta), var(--burgundy));
+      transition: width 0.12s linear;
+    }
+
+    .floating-controls {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1200;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    @media (min-width: 500px) {
+      .floating-controls {
+        right: calc(50% - 224px);
+      }
+    }
+
+    .pill-btn {
+      background: rgba(249, 245, 235, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border-rose);
+      color: var(--maroon);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(74, 14, 23, 0.08);
+    }
+
+    .pill-btn:hover {
+      background: var(--burgundy);
+      color: var(--ivory);
+      border-color: var(--burgundy);
+    }
+
+    .audio-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      justify-content: center;
+      display: none;
+    }
+
+    .audio-btn.visible {
+      display: inline-flex;
+    }
+
+    .audio-btn.playing svg {
+      animation: spinSlow 7s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ==========================================================================
+       3. COVER / SPLASH SCREEN
+       ========================================================================== */
+    .cover-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      max-width: 480px;
+      margin: 0 auto;
+      background: linear-gradient(
+          to bottom,
+          rgba(74, 82, 40, 0.34) 0%,
+          rgba(107, 29, 47, 0.56) 55%,
+          rgba(74, 14, 23, 0.92) 100%
+        ),
+        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80')
+          center/cover no-repeat;
+      color: var(--ivory);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding: 64px 28px 48px;
+      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1), opacity 1.05s ease;
+    }
+
+    .cover-screen.opened {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cover-top .subtitle {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--pink-soft);
+      margin-bottom: 10px;
+    }
+
+    .cover-top .couple-title {
+      font-size: 3rem;
+      line-height: 1.08;
+      font-weight: 500;
+      color: var(--ivory);
+    }
+
+    .cover-top .couple-title span {
+      display: block;
+      font-size: 1.6rem;
+      font-style: italic;
+      color: var(--pink-soft);
+      margin: 2px 0;
+    }
+
+    .cover-bottom {
+      width: 100%;
+    }
+
+    .guest-box {
+      background: rgba(249, 245, 235, 0.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(232, 180, 184, 0.42);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+
+    .guest-box .dear-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--pink-soft);
+      margin-bottom: 4px;
+    }
+
+    .guest-box .guest-name {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .open-btn {
+      background-color: var(--ivory);
+      color: var(--maroon);
+      border: none;
+      padding: 14px 32px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      transition: var(--transition);
+    }
+
+    .open-btn:hover {
+      background-color: var(--terracotta);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       4. SHARED SECTION STYLING & SLOW SCROLL ANIMATIONS
+       ========================================================================== */
+    section {
+      padding: 64px 24px;
+      position: relative;
+    }
+
+    section.alt-bg {
+      background-color: var(--ivory-warm);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--olive);
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      color: var(--maroon);
+      line-height: 1.2;
+    }
+
+    .divider-ornament {
+      width: 0px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--olive), var(--pink-soft), var(--burgundy));
+      margin: 14px auto 0;
+      opacity: 0.85;
+      transition: width 1.6s var(--ease-out-expo) 0.3s;
+    }
+
+    .visible .divider-ornament,
+    .divider-ornament.visible {
+      width: 60px;
+    }
+
+    /* Animasi Scroll Lebih Lambat (1.5s) */
+    .reveal,
+    .reveal-up,
+    .reveal-scale,
+    .reveal-left,
+    .reveal-right {
+      opacity: 0;
+      will-change: transform, opacity;
+      transition:
+        opacity 1.5s var(--ease-out-expo),
+        transform 1.5s var(--ease-out-expo);
+    }
+
+    .reveal,
+    .reveal-up {
+      transform: translateY(34px);
+    }
+
+    .reveal-scale {
+      transform: scale(0.92) translateY(20px);
+    }
+
+    .reveal-left {
+      transform: translateX(-32px);
+    }
+
+    .reveal-right {
+      transform: translateX(32px);
+    }
+
+    .reveal.visible,
+    .reveal-up.visible,
+    .reveal-scale.visible,
+    .reveal-left.visible,
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* Jeda Beruntun (Stagger) Lebih Santai */
+    .delay-1 { transition-delay: 0.22s; }
+    .delay-2 { transition-delay: 0.44s; }
+    .delay-3 { transition-delay: 0.66s; }
+    .delay-4 { transition-delay: 0.88s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .divider-ornament {
+        width: 60px;
+        transition: none;
+      }
+    }
+
+    /* ==========================================================================
+       5. HERO & KUTIPAN (QS. AR-RUM: 21)
+       ========================================================================== */
+    .hero-section {
+      padding-top: 72px;
+      text-align: center;
+    }
+
+    .hero-arch-frame {
+      width: 260px;
+      height: 350px;
+      margin: 0 auto 28px;
+      border-radius: 140px 140px 16px 16px;
+      padding: 8px;
+      border: 1.5px solid var(--pink-soft);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .hero-arch-frame img {
+      width: 100%;
+      height: 108%;
+      object-fit: cover;
+      border-radius: 132px 132px 10px 10px;
+      will-change: transform;
+      transition: transform 0.2s ease-out;
+    }
+
+    .hero-date-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      background: rgba(232, 180, 184, 0.25);
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .hero-names {
+      font-size: 2.6rem;
+      color: var(--maroon);
+      margin-bottom: 24px;
+    }
+
+    .quote-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-rose);
+      border-top: 3px solid var(--burgundy);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      box-shadow: var(--shadow-soft);
+      margin-top: 12px;
+    }
+
+    .quote-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.18rem;
+      color: var(--text-primary);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .quote-source {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    .opening-greeting {
+      margin-top: 32px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      padding: 0 8px;
+    }
+
+    /* ==========================================================================
+       6. PROFIL MEMPELAI (THE GROOM & THE BRIDE)
+       ========================================================================== */
+    .couple-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .profile-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-rose);
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .profile-photo {
+      width: 145px;
+      height: 185px;
+      margin: 0 auto 18px;
+      border-radius: 80px;
+      object-fit: cover;
+      border: 3px solid rgba(122, 130, 83, 0.35);
+      box-shadow: 0 6px 18px rgba(74, 14, 23, 0.1);
+    }
+
+    .profile-role {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--olive-dark);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .profile-name {
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--maroon);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .profile-parents {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .profile-parents strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .ampersand-divider {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 2.3rem;
+      font-style: italic;
+      color: var(--terracotta);
+      margin: -12px 0;
+    }
+
+    /* ==========================================================================
+       7. DETAIL ACARA & CATATAN TAMU SEMI-OUTDOOR
+       ========================================================================== */
+    .event-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .event-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-rose);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .event-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: rgba(200, 107, 73, 0.13);
+      color: var(--terracotta);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .event-title {
+      font-size: 1.75rem;
+      margin-bottom: 14px;
+      color: var(--maroon);
+    }
+
+    .event-meta {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .event-meta .date-highlight {
+      font-weight: 600;
+      color: var(--burgundy);
+      font-size: 0.96rem;
+    }
+
+    .event-venue {
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-rose);
+      margin-bottom: 18px;
+    }
+
+    .event-venue-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .event-venue-address {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--burgundy);
+      color: var(--burgundy);
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: var(--transition);
+    }
+
+    .btn-outline:hover {
+      background: var(--burgundy);
+      color: #fff;
+    }
+
+    /* Catatan untuk Tamu Tercinta (Nuansa Hijau + Sentuhan Pink & Terracotta) */
+    .guest-note-card {
+      margin-top: 26px;
+      background: linear-gradient(
+        180deg,
+        rgba(122, 130, 83, 0.11) 0%,
+        rgba(232, 180, 184, 0.14) 100%
+      );
+      border: 1px solid var(--border-olive);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      text-align: center;
+    }
+
+    .guest-note-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--olive-dark);
+      background: rgba(255, 253, 249, 0.72);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .guest-note-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--olive-dark);
+      margin-bottom: 14px;
+    }
+
+    .guest-note-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.86rem;
+      color: #3c4223;
+      line-height: 1.65;
+    }
+
+    .guest-note-signoff {
+      margin-top: 16px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--terracotta);
+    }
+
+    /* ==========================================================================
+       8. COUNTDOWN TIMER
+       ========================================================================== */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .countdown-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-olive);
+      border-bottom: 3px solid var(--terracotta);
+      border-radius: var(--radius-md);
+      padding: 16px 8px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .countdown-number {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--burgundy);
+      line-height: 1.1;
+      display: block;
+    }
+
+    .countdown-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--olive-dark);
+      font-weight: 600;
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* ==========================================================================
+       9. GALERI FOTO & LIGHTBOX
+       ========================================================================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 3 / 4;
+      background: var(--ivory-warm);
+      border: 1px solid var(--border-rose);
+    }
+
+    .gallery-item.wide {
+      grid-column: span 2;
+      aspect-ratio: 16 / 10;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(54, 9, 16, 0.93);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-height: 82vh;
+      max-width: 92vw;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: rgba(232, 180, 184, 0.22);
+      border: none;
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       10. RSVP & UCAPAN (WISHES & PRAYERS)
+       ========================================================================== */
+    .rsvp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-rose);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--maroon);
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-rose);
+      border-radius: var(--radius-md);
+      background: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--terracotta);
+      background: #fff;
+    }
+
+    .attendance-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .radio-pill input {
+      display: none;
+    }
+
+    .radio-pill span {
+      display: block;
+      text-align: center;
+      padding: 11px 10px;
+      border: 1px solid var(--border-rose);
+      border-radius: var(--radius-md);
+      background: var(--ivory);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .radio-pill input:checked + span {
+      background: var(--burgundy);
+      color: var(--ivory);
+      border-color: var(--burgundy);
+      font-weight: 600;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: var(--burgundy);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 6px;
+    }
+
+    .submit-btn:hover {
+      background: var(--terracotta);
+    }
+
+    .wishes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 380px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .wish-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-rose);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: left;
+    }
+
+    .wish-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .wish-author {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--maroon);
+    }
+
+    .wish-badge {
+      font-size: 0.68rem;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .wish-badge.attend {
+      background: rgba(122, 130, 83, 0.16);
+      color: var(--olive-dark);
+    }
+
+    .wish-badge.decline {
+      background: rgba(200, 107, 73, 0.16);
+      color: var(--terracotta);
+    }
+
+    .wish-message {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .wish-time {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      display: block;
+    }
+
+    /* ==========================================================================
+       11. FOOTER
+       ========================================================================== */
+    footer {
+      background-color: var(--maroon);
+      color: var(--ivory);
+      text-align: center;
+      padding: 56px 26px 40px;
+      border-top: 3px solid var(--terracotta);
+    }
+
+    .footer-prayer {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.24rem;
+      color: rgba(249, 245, 235, 0.95);
+      margin-bottom: 22px;
+      line-height: 1.7;
+    }
+
+    .footer-couple {
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .footer-hashtag {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      color: var(--pink-soft);
+      margin-bottom: 28px;
+    }
+
+    .footer-credit {
+      border-top: 1px solid rgba(232, 180, 184, 0.22);
+      padding-top: 20px;
+      font-size: 0.72rem;
+      color: rgba(249, 245, 235, 0.65);
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body class="no-scroll">
+
+  <!-- Indikator Progres Scroll -->
+  <div class="scroll-progress-track">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Audio Latar Opsional -->
+  <audio id="bgMusic" loop preload="none">
+    <source src="https://cdn.pixabay.com/download/audio/2022/02/07/audio_d0c6ff1bdd.mp3?filename=romantic-piano-11021.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Tombol Kontrol Mengambang: Bahasa ID/EN & Musik -->
+  <div class="floating-controls">
+    <button type="button" class="pill-btn" id="langToggle" aria-label="Switch Language">
+      EN
+    </button>
+    <button type="button" class="pill-btn audio-btn" id="audioToggle" aria-label="Toggle Music">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+    </button>
+  </div>
+
+  <div class="invitation-wrapper">
+    <!-- ========================================================================
+         1. COVER / SPLASH SCREEN
+         ======================================================================== -->
+    <div class="cover-screen" id="coverScreen">
+      <div class="cover-top">
+        <p class="subtitle" data-i18n="cover_subtitle">Undangan Pernikahan</p>
+        <h1 class="couple-title">
+          Qasmal
+          <span>&amp;</span>
+          Andin
+        </h1>
+      </div>
+
+      <div class="cover-bottom">
+        <div class="guest-box">
+          <p class="dear-label" data-i18n="cover_dear">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+          <p class="guest-name" id="guestNameDisplay">Tamu Undangan</p>
+        </div>
+
+        <button type="button" class="open-btn" id="openInvitationBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span data-i18n="cover_btn">Click to Open</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         2. HERO & KUTIPAN (QS. AR-RUM: 21)
+         ======================================================================== -->
+    <section class="hero-section">
+      <div class="hero-arch-frame reveal-scale">
+        <img
+          id="heroParallaxImg"
+          src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
+          alt="Qasmal & Andin"
+        />
+      </div>
+
+      <div class="reveal-up delay-1">
+        <p class="hero-date-badge" data-i18n="hero_date">Sabtu, 30 Januari 2027</p>
+        <h2 class="hero-names">Qasmal &amp; Andin</h2>
+      </div>
+
+      <div class="quote-card reveal-scale delay-2">
+        <p class="quote-text" data-i18n="quote_text">
+          "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang."
+        </p>
+        <span class="quote-source">QS. Ar-Rum : 21</span>
+      </div>
+
+      <p class="opening-greeting reveal-up delay-3" data-i18n="opening_greeting">
+        Assalamu'alaikum Warahmatullahi Wabarakatuh. Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan kami.
+      </p>
+    </section>
+
+    <!-- ========================================================================
+         3. PROFIL MEMPELAI (THE GROOM & THE BRIDE)
+         ======================================================================== -->
+    <section class="alt-bg">
+      <div class="section-header reveal-up">
+        <span class="section-eyebrow" data-i18n="couple_eyebrow">Mempelai</span>
+        <h2 class="section-title" data-i18n="couple_title">The Groom &amp; The Bride</h2>
+        <div class="divider-ornament"></div>
+      </div>
+
+      <div class="couple-grid">
+        <!-- The Groom -->
+        <div class="profile-card reveal-left">
+          <img
+            class="profile-photo"
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80"
+            alt="The Groom - Qasmal Maulana"
+          />
+          <p class="profile-role">The Groom</p>
+          <h3 class="profile-name">Qasmal Maulana, S.E</h3>
+          <p class="profile-parents">
+            <span data-i18n="groom_son">Putra dari</span><br />
+            <strong>Bapak Prof. Dr. Ir Mohd Iqbal, M.T</strong><br />
+            &amp; <strong>Ibu Rina Maulina, S.E</strong>
+          </p>
+        </div>
+
+        <div class="ampersand-divider reveal-scale">&amp;</div>
+
+        <!-- The Bride -->
+        <div class="profile-card reveal-right">
+          <img
+            class="profile-photo"
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80"
+            alt="The Bride - Andini Anugrah Putri"
+          />
+          <p class="profile-role">The Bride</p>
+          <h3 class="profile-name">Andini Anugrah Putri, S.Farm</h3>
+          <p class="profile-parents">
+            <span data-i18n="bride_daughter">Putri dari</span><br />
+            <strong>Bapak (Alm.) Mulyadi</strong><br />
+            &amp; <strong>Ibu Reni Indrawati</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         4. DETAIL ACARA & CATATAN UNTUK TAMU TERCINTA
+         ======================================================================== -->
+    <section>
+      <div class="section-header reveal-up">
+        <span class="section-eyebrow" data-i18n="details_eyebrow">Rangkaian Acara</span>
+        <h2 class="section-title" data-i18n="details_title">The Details</h2>
+        <div class="divider-ornament"></div>
+      </div>
+
+      <div class="event-cards">
+        <!-- Akad Nikah -->
+        <div class="event-card reveal-up delay-1">
+          <div class="event-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="9" cy="12" r="5"></circle>
+              <circle cx="15" cy="12" r="5"></circle>
+            </svg>
+          </div>
+          <h3 class="event-title" data-i18n="akad_title">Akad Nikah</h3>
+          <div class="event-meta">
+            <span class="date-highlight" data-i18n="event_date">Sabtu, 30 Januari 2027</span>
+            <span>Pukul 07.30–09.00 WIB</span>
+          </div>
+          <div class="event-venue">
+            <p class="event-venue-name">Lokasi Acara Akad Nikah</p>
+            <p class="event-venue-address">Alamat Lengkap Venue Pernikahan</p>
+          </div>
+          <a
+            href="https://maps.google.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span data-i18n="btn_direction">Direction</span>
+          </a>
+        </div>
+
+        <!-- Resepsi Pernikahan -->
+        <div class="event-card reveal-up delay-2">
+          <div class="event-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M8 22h8"></path>
+              <path d="M7 10h10"></path>
+              <path d="M12 15v7"></path>
+              <path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"></path>
+            </svg>
+          </div>
+          <h3 class="event-title" data-i18n="resepsi_title">Resepsi Pernikahan</h3>
+          <div class="event-meta">
+            <span class="date-highlight" data-i18n="event_date">Sabtu, 30 Januari 2027</span>
+            <span>Pukul 09.30–13.00 WIB</span>
+          </div>
+          <div class="event-venue">
+            <p class="event-venue-name">Lokasi Acara Resepsi</p>
+            <p class="event-venue-address">Alamat Lengkap Venue Pernikahan</p>
+          </div>
+          <a
+            href="https://maps.google.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span data-i18n="btn_direction">Direction</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Catatan untuk Tamu Tercinta -->
+      <div class="guest-note-card reveal-scale delay-2">
+        <span class="guest-note-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+          <span data-i18n="note_eyebrow">Informasi Kenyamanan</span>
+        </span>
+        <h3 class="guest-note-title" data-i18n="note_title">Catatan untuk Tamu Tercinta 🤍</h3>
+        <div class="guest-note-body">
+          <p data-i18n="note_p1">
+            Acara pernikahan kami akan berlangsung dengan konsep semi-outdoor dengan hamparan rumput yang asri.
+          </p>
+          <p data-i18n="note_p2">
+            Demi kenyamanan bersama, kami menyarankan Bapak/Ibu/Saudara/i untuk mengenakan alas kaki yang nyaman dan tidak terlalu tinggi.
+          </p>
+          <p data-i18n="note_p3">
+            Jika hujan turut hadir di hari bahagia kami, mari kita nikmati bersama sebagai bagian dari cerita indah yang akan selalu dikenang.
+          </p>
+        </div>
+        <p class="guest-note-signoff">See you on our special day! 🤍</p>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         5. COUNTDOWN TIMER
+         ======================================================================== -->
+    <section class="alt-bg">
+      <div class="section-header reveal-up">
+        <span class="section-eyebrow" data-i18n="countdown_eyebrow">Menghitung Hari</span>
+        <h2 class="section-title" data-i18n="countdown_title">Counting Down</h2>
+        <div class="divider-ornament"></div>
+      </div>
+
+      <div class="countdown-grid" id="countdownTimer">
+        <div class="countdown-item reveal-scale delay-1">
+          <span class="countdown-number" id="cd-days">00</span>
+          <span class="countdown-label" data-i18n="cd_days">Hari</span>
+        </div>
+        <div class="countdown-item reveal-scale delay-2">
+          <span class="countdown-number" id="cd-hours">00</span>
+          <span class="countdown-label" data-i18n="cd_hours">Jam</span>
+        </div>
+        <div class="countdown-item reveal-scale delay-3">
+          <span class="countdown-number" id="cd-minutes">00</span>
+          <span class="countdown-label" data-i18n="cd_minutes">Menit</span>
+        </div>
+        <div class="countdown-item reveal-scale delay-4">
+          <span class="countdown-number" id="cd-seconds">00</span>
+          <span class="countdown-label" data-i18n="cd_seconds">Detik</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         6. GALERI FOTO (PREWEDDING & LIGHTBOX)
+         ======================================================================== -->
+    <section>
+      <div class="section-header reveal-up">
+        <span class="section-eyebrow" data-i18n="gallery_eyebrow">Momen Bahagia</span>
+        <h2 class="section-title" data-i18n="gallery_title">Our Gallery</h2>
+        <div class="divider-ornament"></div>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item wide reveal-scale" onclick="openLightbox(this)">
+          <img
+            src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80"
+            alt="Prewedding Moment 1"
+          />
+        </div>
+        <div class="gallery-item reveal-up delay-1" onclick="openLightbox(this)">
+          <img
+            src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80"
+            alt="Prewedding Moment 2"
+          />
+        </div>
+        <div class="gallery-item reveal-up delay-2" onclick="openLightbox(this)">
+          <img
+            src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=700&q=80"
+            alt="Prewedding Moment 3"
+          />
+        </div>
+        <div class="gallery-item reveal-up delay-1" onclick="openLightbox(this)">
+          <img
+            src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=700&q=80"
+            alt="Prewedding Moment 4"
+          />
+        </div>
+        <div class="gallery-item reveal-up delay-2" onclick="openLightbox(this)">
+          <img
+            src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80"
+            alt="Prewedding Moment 5"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         7. RSVP & UCAPAN (WISHES & PRAYERS)
+         ======================================================================== -->
+    <section class="alt-bg">
+      <div class="section-header reveal-up">
+        <span class="section-eyebrow" data-i18n="rsvp_eyebrow">Konfirmasi &amp; Doa</span>
+        <h2 class="section-title" data-i18n="rsvp_title">Wishes &amp; Prayers</h2>
+        <div class="divider-ornament"></div>
+      </div>
+
+      <div class="rsvp-card reveal-up delay-1">
+        <form id="rsvpForm">
+          <div class="form-group">
+            <label for="senderName" class="form-label" data-i18n="form_name_label">Nama Lengkap</label>
+            <input
+              type="text"
+              id="senderName"
+              class="form-control"
+              placeholder="Masukkan nama Anda"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="form_attend_label">Konfirmasi Kehadiran</label>
+            <div class="attendance-options">
+              <label class="radio-pill">
+                <input type="radio" name="attendance" value="attend" checked />
+                <span data-i18n="opt_attend">Gladly Attend</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="attendance" value="decline" />
+                <span data-i18n="opt_decline">Unable to Attend</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="wishMessage" class="form-label" data-i18n="form_wish_label">Ucapan &amp; Doa Restu</label>
+            <textarea
+              id="wishMessage"
+              class="form-control"
+              rows="3"
+              placeholder="Tuliskan doa terbaik untuk kedua mempelai..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn" data-i18n="form_submit">Kirim Ucapan</button>
+        </form>
+      </div>
+
+      <!-- Daftar Ucapan Tamu -->
+      <div class="wishes-list reveal-up delay-2" id="wishesList"></div>
+    </section>
+
+    <!-- ========================================================================
+         8. FOOTER (CLOSING PRAYER)
+         ======================================================================== -->
+    <footer>
+      <div class="reveal-up">
+        <p class="footer-prayer" data-i18n="footer_prayer">
+          Semoga yang dimulai dengan doa, tumbuh dalam kebaikan, dijaga dalam keberkahan, dan berakhir dalam ridha-Nya.
+        </p>
+        <h2 class="footer-couple">Qasmal &amp; Andin</h2>
+        <span class="footer-hashtag">#QasmalAndin</span>
+      </div>
+      <div class="footer-credit">
+        Crafted with love &bull; Digital Wedding Invitation &copy; 2027
+      </div>
+    </footer>
+  </div>
+
+  <!-- Lightbox Overlay -->
+  <div class="lightbox" id="lightboxModal" onclick="closeLightbox(event)">
+    <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+    <img id="lightboxImage" src="" alt="Preview Foto" />
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT: DYNAMIC GUEST, BILINGUAL (ID/EN), COUNTDOWN, LIGHTBOX,
+       SCROLL ANIMATIONS & RSVP
+       ========================================================================== -->
+  <script>
+    // --------------------------------------------------------------------------
+    // 1. KAMUS MULTI-BAHASA (ID / EN)
+    // --------------------------------------------------------------------------
+    const translations = {
+      id: {
+        cover_subtitle: "Undangan Pernikahan",
+        cover_dear: "Kepada Yth. Bapak/Ibu/Saudara/i",
+        cover_btn: "Buka Undangan",
+        hero_date: "Sabtu, 30 Januari 2027",
+        quote_text:
+          '"Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang."',
+        opening_greeting:
+          "Assalamu'alaikum Warahmatullahi Wabarakatuh. Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan kami.",
+        couple_eyebrow: "Mempelai",
+        couple_title: "The Groom & The Bride",
+        groom_son: "Putra dari",
+        bride_daughter: "Putri dari",
+        details_eyebrow: "Rangkaian Acara",
+        details_title: "Detail Acara",
+        akad_title: "Akad Nikah",
+        resepsi_title: "Resepsi Pernikahan",
+        event_date: "Sabtu, 30 Januari 2027",
+        btn_direction: "Petunjuk Arah",
+        note_eyebrow: "Informasi Kenyamanan",
+        note_title: "Catatan untuk Tamu Tercinta 🤍",
+        note_p1:
+          "Acara pernikahan kami akan berlangsung dengan konsep semi-outdoor dengan hamparan rumput yang asri.",
+        note_p2:
+          "Demi kenyamanan bersama, kami menyarankan Bapak/Ibu/Saudara/i untuk mengenakan alas kaki yang nyaman dan tidak terlalu tinggi.",
+        note_p3:
+          "Jika hujan turut hadir di hari bahagia kami, mari kita nikmati bersama sebagai bagian dari cerita indah yang akan selalu dikenang.",
+        countdown_eyebrow: "Menghitung Hari",
+        countdown_title: "Menuju Hari Bahagia",
+        cd_days: "Hari",
+        cd_hours: "Jam",
+        cd_minutes: "Menit",
+        cd_seconds: "Detik",
+        gallery_eyebrow: "Momen Bahagia",
+        gallery_title: "Galeri Foto",
+        rsvp_eyebrow: "Konfirmasi & Doa",
+        rsvp_title: "Wishes & Prayers",
+        form_name_label: "Nama Lengkap",
+        form_attend_label: "Konfirmasi Kehadiran",
+        opt_attend: "Gladly Attend (Hadir)",
+        opt_decline: "Unable to Attend (Berhalangan)",
+        form_wish_label: "Ucapan & Doa Restu",
+        form_submit: "Kirim Ucapan",
+        footer_prayer:
+          "Semoga yang dimulai dengan doa, tumbuh dalam kebaikan, dijaga dalam keberkahan, dan berakhir dalam ridha-Nya.",
+        badge_attend: "Hadir",
+        badge_decline: "Berhalangan"
+      },
+      en: {
+        cover_subtitle: "The Wedding Celebration of",
+        cover_dear: "Dear Honored Guest",
+        cover_btn: "Click to Open",
+        hero_date: "Saturday, January 30, 2027",
+        quote_text:
+          '"And of His signs is that He created for you from yourselves mates that you may find tranquility in them; and He placed between you affection and mercy."',
+        opening_greeting:
+          "Peace be upon you. By the grace and blessing of Allah SWT, we joyfully invite you to celebrate and share in the happiness of our wedding ceremony.",
+        couple_eyebrow: "The Couple",
+        couple_title: "The Groom & The Bride",
+        groom_son: "Son of",
+        bride_daughter: "Daughter of",
+        details_eyebrow: "Schedule of Events",
+        details_title: "The Details",
+        akad_title: "Holy Matrimony (Akad Nikah)",
+        resepsi_title: "Wedding Reception",
+        event_date: "Saturday, January 30, 2027",
+        btn_direction: "Direction",
+        note_eyebrow: "Guest Comfort Note",
+        note_title: "A Note for Our Beloved Guests 🤍",
+        note_p1:
+          "Our wedding will take place in a semi-outdoor setting surrounded by lush green lawns.",
+        note_p2:
+          "For your comfort, we kindly recommend wearing comfortable footwear without overly high heels.",
+        note_p3:
+          "Should rain bless our special day, let us embrace it together as part of a beautiful story to be cherished forever.",
+        countdown_eyebrow: "Save The Date",
+        countdown_title: "Counting Down",
+        cd_days: "Days",
+        cd_hours: "Hours",
+        cd_minutes: "Minutes",
+        cd_seconds: "Seconds",
+        gallery_eyebrow: "Cherished Moments",
+        gallery_title: "Our Gallery",
+        rsvp_eyebrow: "Confirmation & Blessings",
+        rsvp_title: "Wishes & Prayers",
+        form_name_label: "Full Name",
+        form_attend_label: "Attendance Confirmation",
+        opt_attend: "Gladly Attend",
+        opt_decline: "Unable to Attend",
+        form_wish_label: "Wishes & Prayers",
+        form_submit: "Send Wishes",
+        footer_prayer:
+          "May what begins with prayer grow in goodness, be guarded in blessings, and culminate in His pleasure.",
+        badge_attend: "Gladly Attend",
+        badge_decline: "Unable to Attend"
+      }
+    };
+
+    let currentLang = "id";
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("langToggle").textContent = lang === "id" ? "EN" : "ID";
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      document.getElementById("senderName").placeholder =
+        lang === "id" ? "Masukkan nama Anda" : "Enter your full name";
+      document.getElementById("wishMessage").placeholder =
+        lang === "id"
+          ? "Tuliskan doa terbaik untuk kedua mempelai..."
+          : "Write your warm wishes and prayers...";
+
+      renderWishes();
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      applyLanguage(currentLang === "id" ? "en" : "id");
+    });
+
+    // --------------------------------------------------------------------------
+    // 2. SAPAAN NAMA TAMU DINAMIS DARI URL (?guest=Nama+Tamu atau ?to=Nama+Tamu)
+    // --------------------------------------------------------------------------
+    function initGuestName() {
+      const params = new URLSearchParams(window.location.search);
+      const guestParam = params.get("guest") || params.get("to");
+      if (guestParam && guestParam.trim() !== "") {
+        const cleanName = guestParam.trim();
+        document.getElementById("guestNameDisplay").textContent = cleanName;
+        document.getElementById("senderName").value = cleanName;
+      }
+    }
+
+    // --------------------------------------------------------------------------
+    // 3. SPLASH SCREEN & AUDIO CONTROLLER
+    // --------------------------------------------------------------------------
+    const coverScreen = document.getElementById("coverScreen");
+    const openBtn = document.getElementById("openInvitationBtn");
+    const bgMusic = document.getElementById("bgMusic");
+    const audioToggle = document.getElementById("audioToggle");
+    let isPlaying = false;
+
+    openBtn.addEventListener("click", () => {
+      coverScreen.classList.add("opened");
+      document.body.classList.remove("no-scroll");
+      audioToggle.classList.add("visible");
+
+      setTimeout(handleScrollEffects, 120);
+
+      bgMusic
+        .play()
+        .then(() => {
+          isPlaying = true;
+          audioToggle.classList.add("playing");
+        })
+        .catch(() => {
+          isPlaying = false;
+        });
+    });
+
+    audioToggle.addEventListener("click", () => {
+      if (isPlaying) {
+        bgMusic.pause();
+        isPlaying = false;
+        audioToggle.classList.remove("playing");
+      } else {
+        bgMusic.play();
+        isPlaying = true;
+        audioToggle.classList.add("playing");
+      }
+    });
+
+    // --------------------------------------------------------------------------
+    // 4. COUNTDOWN TIMER REAL-TIME (SABTU, 30 JANUARI 2027 PUKUL 07.30 WIB)
+    // --------------------------------------------------------------------------
+    const weddingDate = new Date("2027-01-30T07:30:00+07:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      if (distance <= 0) {
+        document.getElementById("cd-days").textContent = "00";
+        document.getElementById("cd-hours").textContent = "00";
+        document.getElementById("cd-minutes").textContent = "00";
+        document.getElementById("cd-seconds").textContent = "00";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("cd-seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // --------------------------------------------------------------------------
+    // 5. GALERI LIGHTBOX
+    // --------------------------------------------------------------------------
+    const lightboxModal = document.getElementById("lightboxModal");
+    const lightboxImage = document.getElementById("lightboxImage");
+
+    function openLightbox(element) {
+      const imgSrc = element.querySelector("img").src;
+      lightboxImage.src = imgSrc;
+      lightboxModal.classList.add("active");
+    }
+
+    function closeLightbox(event) {
+      if (event.target !== lightboxImage) {
+        lightboxModal.classList.remove("active");
+      }
+    }
+
+    // --------------------------------------------------------------------------
+    // 6. RSVP & UCAPAN (LOCALSTORAGE + PANDUAN INTEGRASI BACKEND)
+    // --------------------------------------------------------------------------
+    const STORAGE_KEY = "qasmal_andin_wishes_v1";
+
+    const defaultWishes = [
+      {
+        name: "Nadia & Reza",
+        attendance: "attend",
+        message:
+          "Barakallahu lakuma wa baraka 'alaikuma! Selamat menempuh hidup baru Qasmal & Andin, semoga menjadi keluarga yang sakinah, mawaddah, warahmah.",
+        timestamp: "10 Jan 2027"
+      },
+      {
+        name: "Rizky Pratama",
+        attendance: "attend",
+        message:
+          "Selamat berbahagia Qasmal dan Andin! Semoga lancar sampai hari H dan selalu dilimpahi keberkahan.",
+        timestamp: "08 Jan 2027"
+      }
+    ];
+
+    function getWishes() {
+      // [BACKEND INTEGRATION POINT - READ DATA]
+      // Ganti pengambilan localStorage ini dengan fetch() GET ke API Backend,
+      // Firebase Firestore (getDocs), atau Google Apps Script Web App URL (Google Sheets)
+      // agar ucapan dari semua tamu tersinkronisasi secara real-time.
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultWishes));
+        return defaultWishes;
+      }
+      return JSON.parse(saved);
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function renderWishes() {
+      const wishes = getWishes();
+      const container = document.getElementById("wishesList");
+      container.innerHTML = "";
+
+      wishes.forEach((item) => {
+        const isAttend = item.attendance === "attend";
+        const badgeText = isAttend
+          ? translations[currentLang].badge_attend
+          : translations[currentLang].badge_decline;
+
+        const card = document.createElement("div");
+        card.className = "wish-item";
+        card.innerHTML = `
+          <div class="wish-header">
+            <span class="wish-author">${escapeHTML(item.name)}</span>
+            <span class="wish-badge ${isAttend ? "attend" : "decline"}">${badgeText}</span>
+          </div>
+          <p class="wish-message">${escapeHTML(item.message)}</p>
+          <span class="wish-time">${escapeHTML(item.timestamp)}</span>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById("rsvpForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("senderName").value.trim();
+      const attendance = document.querySelector('input[name="attendance"]:checked').value;
+      const message = document.getElementById("wishMessage").value.trim();
+
+      if (!name || !message) return;
+
+      const now = new Date();
+      const timestamp = now.toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+
+      const newWish = { name, attendance, message, timestamp };
+
+      // [BACKEND INTEGRATION POINT - WRITE DATA]
+      // Di sinilah data `newWish` dikirim ke server/database permanen:
+      // 1. Google Sheets (via Google Apps Script Web App):
+      //    await fetch("https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec", {
+      //      method: "POST",
+      //      body: JSON.stringify(newWish)
+      //    });
+      // 2. Firebase Firestore:
+      //    await addDoc(collection(db, "rsvp_wishes"), newWish);
+      // 3. REST API Backend (Node.js / Laravel / Supabase):
+      //    await fetch("/api/wishes", {
+      //      method: "POST",
+      //      headers: { "Content-Type": "application/json" },
+      //      body: JSON.stringify(newWish)
+      //    });
+
+      const wishes = getWishes();
+      wishes.unshift(newWish);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+
+      document.getElementById("wishMessage").value = "";
+      renderWishes();
+    });
+
+    // --------------------------------------------------------------------------
+    // 7. SCROLL ANIMATIONS (INTERSECTION OBSERVER + PROGRESS BAR + PARALLAX)
+    // --------------------------------------------------------------------------
+    const revealSelectors = ".reveal, .reveal-up, .reveal-scale, .reveal-left, .reveal-right";
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -20px 0px"
+      }
+    );
+
+    document.querySelectorAll(revealSelectors).forEach((el) => revealObserver.observe(el));
+
+    const progressBar = document.getElementById("scrollProgressBar");
+    const heroImg = document.getElementById("heroParallaxImg");
+
+    function handleScrollEffects() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight =
+        document.documentElement.scrollHeight - document.documentElement.clientHeight;
+
+      if (docHeight > 0) {
+        const scrollPercent = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+        progressBar.style.width = scrollPercent + "%";
+      }
+
+      if (heroImg && scrollTop < 600) {
+        heroImg.style.transform = `translateY(${scrollTop * 0.06}px)`;
+      }
+    }
+
+    window.addEventListener("scroll", handleScrollEffects, { passive: true });
+
+    // Inisialisasi awal
+    initGuestName();
+    applyLanguage("id");
+  </script>
+</body>
+</html>
