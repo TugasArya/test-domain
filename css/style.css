@@ -1,0 +1,288 @@
+/* ============ BASE ============ */
+:root{
+  --maroon:      #6B1E2E;
+  --maroon-dark: #4A1420;
+  --cream:       #F5F1E8;
+  --gold:        #C9A227;
+  --text:        #3A2A2A;
+
+  --font-script: 'Great Vibes', cursive;
+  --font-serif:  'Cormorant Garamond', serif;
+  --font-arabic: 'Amiri', serif;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  font-family:var(--font-serif);
+  color:var(--text);
+  background:var(--maroon-dark);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+img{ max-width:100%; display:block; }
+
+/* ============ COVER ============ */
+.cover{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--maroon) url('../img/peony-bg.jpg') center/cover no-repeat;
+  color:var(--cream);
+  text-align:center;
+  padding:2rem;
+  transition:opacity .8s ease, visibility .8s;
+}
+.cover.is-hidden{ opacity:0; visibility:hidden; pointer-events:none; }
+
+.cover__inner{ max-width:420px; }
+
+.cover__label{
+  font-family:var(--font-serif);
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  font-size:.8rem;
+  margin-bottom:.5rem;
+}
+.cover__names{
+  font-family:var(--font-script);
+  font-size:3rem;
+  font-weight:400;
+  line-height:1.1;
+  margin:.5rem 0;
+}
+.cover__date{
+  letter-spacing:.3em;
+  margin-bottom:2rem;
+}
+.cover__to{
+  margin-bottom:2rem;
+  font-size:.95rem;
+}
+#guest-name{
+  font-family:var(--font-script);
+  font-size:1.6rem;
+  display:inline-block;
+  margin-top:.3rem;
+}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-block;
+  font-family:var(--font-serif);
+  font-size:.95rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:.7rem 1.6rem;
+  border:1px solid var(--gold);
+  background:transparent;
+  color:inherit;
+  border-radius:2px;
+  cursor:pointer;
+  transition:background .3s, color .3s;
+  text-decoration:none;
+}
+.btn:hover{ background:var(--gold); color:var(--maroon-dark); }
+.btn--small{ font-size:.75rem; padding:.5rem 1rem; margin-top:.8rem; }
+.btn--wide{ width:100%; }
+
+/* ============ MAIN INVITATION ============ */
+.invitation{
+  max-width:480px;
+  margin:0 auto;
+  background:var(--cream) url('../img/peony-bg.jpg') center/cover fixed;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Every section overlays the maroon background with the cream layer on top.
+   Adjust opacity so the floral background peeks through subtly. */
+.section{
+  position:relative;
+  padding:3rem 1.75rem;
+  background:rgba(245,241,232,.92);
+  text-align:center;
+}
+.section + .section{ border-top:1px solid rgba(201,162,39,.3); }
+
+.section__title{
+  font-family:var(--font-script);
+  font-size:2rem;
+  font-weight:400;
+  color:var(--maroon);
+  margin-bottom:1.25rem;
+}
+
+/* ---- HERO ---- */
+.section--hero{ padding-top:4rem; }
+.bismillah{
+  font-family:var(--font-arabic);
+  font-size:1.6rem;
+  color:var(--maroon);
+  margin-bottom:1rem;
+}
+.verse{ font-style:italic; margin-bottom:.5rem; }
+.verse__ref{ font-size:.85rem; letter-spacing:.05em; color:var(--maroon); }
+
+/* ---- GREETING ---- */
+.greeting{ font-size:1rem; }
+
+/* ---- PERSON FRAME ---- */
+.section--person{ padding-top:2.5rem; padding-bottom:2.5rem; }
+
+.frame{
+  position:relative;
+  width:100%;
+  max-width:320px;
+  margin:0 auto;
+  aspect-ratio:3/4;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.frame__img{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  border-radius:50% / 40%;
+}
+.frame__lace{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  pointer-events:none;
+}
+.frame__content{
+  position:relative;
+  z-index:2;
+  padding:2rem;
+  color:var(--cream);
+  text-align:center;
+}
+.person__name{
+  font-family:var(--font-script);
+  font-size:2.2rem;
+  font-weight:400;
+  line-height:1.1;
+  margin-bottom:.5rem;
+}
+.person__meta{ font-size:.85rem; }
+
+.ampersand{
+  font-family:var(--font-script);
+  font-size:3rem;
+  color:var(--gold);
+  margin:1rem 0;
+}
+
+/* ---- EVENTS ---- */
+.event{ margin-bottom:2rem; }
+.event__icon{ width:48px; height:48px; margin:0 auto .5rem; object-fit:contain; }
+.event__name{
+  font-family:var(--font-script);
+  font-size:1.6rem;
+  font-weight:400;
+  color:var(--maroon);
+}
+.event__time{ font-size:.95rem; }
+
+/* ---- RULES ---- */
+.rules{ display:grid; gap:1rem; }
+.rule{
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+  justify-content:center;
+}
+.rule img{ width:28px; height:28px; }
+
+/* ---- NOTE BOX ---- */
+.note-box{
+  border:2px double var(--gold);
+  padding:1.5rem;
+  background:rgba(255,255,255,.4);
+}
+.note-box p{ font-size:.95rem; }
+
+/* ---- RSVP + WISHES FORMS ---- */
+.rsvp-form, .wish-form{
+  display:flex;
+  flex-direction:column;
+  gap:.75rem;
+  max-width:340px;
+  margin:0 auto;
+  text-align:left;
+}
+.radio{ display:flex; align-items:center; gap:.5rem; font-size:.95rem; }
+.rsvp-input,
+.wish-form input,
+.wish-form textarea{
+  font-family:var(--font-serif);
+  font-size:.95rem;
+  padding:.65rem .9rem;
+  border:1px solid rgba(107,30,46,.3);
+  background:rgba(255,255,255,.7);
+  color:var(--text);
+  border-radius:2px;
+  width:100%;
+  resize:vertical;
+}
+.rsvp-msg{ font-size:.85rem; color:var(--maroon); text-align:center; }
+
+.wish-list{
+  margin-top:1.5rem;
+  display:flex;
+  flex-direction:column;
+  gap:.75rem;
+  max-height:280px;
+  overflow-y:auto;
+  padding-right:.25rem;
+}
+.wish{
+  background:rgba(255,255,255,.6);
+  border-left:3px solid var(--gold);
+  padding:.6rem .8rem;
+  font-size:.9rem;
+  text-align:left;
+}
+.wish strong{ color:var(--maroon); display:block; margin-bottom:.2rem; }
+
+/* ---- CLOSING ---- */
+.section--closing{ padding-bottom:4rem; }
+.closing__text{ margin-bottom:1rem; }
+.closing__thanks{ font-style:italic; margin-bottom:1rem; }
+.closing__names{
+  font-family:var(--font-script);
+  font-size:2.5rem;
+  font-weight:400;
+  color:var(--maroon);
+}
+
+/* ============ MUSIC TOGGLE ============ */
+.music-toggle{
+  position:fixed;
+  bottom:1rem;
+  right:1rem;
+  z-index:50;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  background:var(--maroon);
+  color:var(--cream);
+  font-size:1.2rem;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,.3);
+}
+.music-toggle.is-playing{ animation:spin 3s linear infinite; }
+
+@keyframes spin{ to{ transform:rotate(360deg); } }
