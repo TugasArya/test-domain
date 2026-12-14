@@ -1,5 +1,6 @@
-/* ============ BASE ============ */
+/* ============ BASE & MANUAL TEXTURE CONTROLS ============ */
 :root{
+  /* Base colors */
   --maroon:      #6B1E2E;
   --maroon-dark: #4A1420;
   --cream:       #F5F1E8;
@@ -8,12 +9,25 @@
   --text:        #3A2A2A;
   --muted-dark:  #5A4A4A;
 
+  /* Background texture files */
   --bg-cream-img:  url('../img/bg-cream-floral.png');
   --bg-maroon-img: url('../img/bg-maroon-petals.png');
 
-  /* Repeating scalloped lace divider */
+  /* === MANUAL TEXTURE & TRANSPARENCY DIALS === */
+  /* 1. Cream embossed floral section */
+  --cream-texture-opacity:  0; /* 0 = hidden, 1 = full texture */
+  --cream-texture-contrast: 1; /* 1 = normal, >1 = sharper embossed ridges */
+  --cream-veil-opacity:     0; /* 0 = raw texture, 1 = solid cream */
+
+  /* 2. Maroon petal section */
+  --maroon-texture-opacity: 0.95; /* 0 = hidden, 1 = full petal photo */
+  --maroon-veil-opacity:    0; /* 0 = raw photo, 1 = dark maroon */
+
+  /* 3. Scalloped lace divider strip */
+  --lace-opacity:           1;    /* 0 = hidden, 1 = full */
   --lace-border: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16' viewBox='0 0 48 16'%3E%3Cpath d='M0 16 C6 2, 18 2, 24 16 C30 2, 42 2, 48 16 Z' fill='%23F5F1E8'/%3E%3Ccircle cx='12' cy='10' r='1.6' fill='%236B1E2E'/%3E%3Ccircle cx='36' cy='10' r='1.6' fill='%236B1E2E'/%3E%3Ccircle cx='24' cy='12' r='1.1' fill='%23C9A227'/%3E%3C/svg%3E");
 
+  /* Typography */
   --font-script: 'Great Vibes', cursive;
   --font-serif:  'Cormorant Garamond', serif;
   --font-arabic: 'Amiri', serif;
@@ -33,12 +47,13 @@ body{
 
 img{ max-width:100%; display:block; }
 
-/* ============ TWO-TONE BACKGROUNDS WITH POPPING TEXTURES ============ */
+/* ============ TWO-TONE BACKGROUNDS ============ */
 .tone-light{
   position:relative;
   color:var(--text);
   background-color:var(--cream);
   overflow:hidden;
+  isolation:isolate;
 }
 
 .tone-light::before{
@@ -46,17 +61,26 @@ img{ max-width:100%; display:block; }
   position:absolute;
   inset:0;
   background:var(--bg-cream-img) center / cover no-repeat;
-  opacity:.62;
-  filter:contrast(1.2) brightness(.98);
+  opacity:var(--cream-texture-opacity);
+  filter:contrast(var(--cream-texture-contrast));
   mix-blend-mode:multiply;
   pointer-events:none;
   z-index:0;
 }
 
+.tone-light::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-color:rgba(245, 241, 232, var(--cream-veil-opacity));
+  pointer-events:none;
+  z-index:1;
+}
+
 .tone-light > *{
   position:relative;
-  z-index:1;
-  text-shadow:0 1px 10px rgba(245, 241, 232, 0.85);
+  z-index:2;
+  text-shadow:0 1px 8px rgba(245, 241, 232, 0.78);
 }
 
 .tone-maroon{
@@ -64,6 +88,7 @@ img{ max-width:100%; display:block; }
   color:var(--cream);
   background-color:var(--maroon-dark);
   overflow:hidden;
+  isolation:isolate;
 }
 
 .tone-maroon::before{
@@ -71,8 +96,8 @@ img{ max-width:100%; display:block; }
   position:absolute;
   inset:0;
   background:var(--bg-maroon-img) center / cover no-repeat;
-  opacity:.82;
-  filter:contrast(1.12) saturate(1.1);
+  opacity:var(--maroon-texture-opacity);
+  filter:contrast(1.1) saturate(1.12);
   pointer-events:none;
   z-index:0;
 }
@@ -81,20 +106,28 @@ img{ max-width:100%; display:block; }
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(rgba(58, 15, 25, 0.25), rgba(38, 9, 16, 0.48));
+  background-color:rgba(45, 10, 19, var(--maroon-veil-opacity));
   pointer-events:none;
-  z-index:0;
+  z-index:1;
 }
 
 .tone-maroon > *{
   position:relative;
-  z-index:1;
+  z-index:2;
 }
 
-/* Scalloped Lace Divider Along Section Top Edge (uses a dedicated child or top bar) */
-.lace-top{
-  border-top:14px solid transparent;
-  border-image:var(--lace-border) 0 0 100% 0 / 14px 0 0 0 repeat;
+/* ============ LACE DIVIDER STRIP ============ */
+.lace-divider{
+  position:relative;
+  z-index:4;
+  width:100%;
+  height:18px;
+  opacity:var(--lace-opacity);
+  background-color:var(--cream);
+  background-image:var(--lace-border);
+  background-repeat:repeat-x;
+  background-position:center;
+  background-size:44px 18px;
 }
 
 /* ============ COVER ============ */
