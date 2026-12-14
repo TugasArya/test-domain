@@ -15,8 +15,8 @@
 
   /* === MANUAL TEXTURE & TRANSPARENCY DIALS === */
   /* 1. Cream embossed floral section */
-  --cream-texture-opacity:  0; /* 0 = hidden, 1 = full texture */
-  --cream-texture-contrast: 1; /* 1 = normal, >1 = sharper embossed ridges */
+  --cream-texture-opacity:  1; /* 0 = hidden, 1 = full texture */
+  --cream-texture-contrast: 1.55; /* 1 = normal, >1 = sharper embossed ridges */
   --cream-veil-opacity:     0; /* 0 = raw texture, 1 = solid cream */
 
   /* 2. Maroon petal section */
