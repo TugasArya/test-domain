@@ -15,7 +15,7 @@
 <body>
 
   <!-- ============ COVER / OPENING SCREEN ============ -->
-  <section class="cover" id="cover">
+  <section class="cover tone-maroon" id="cover">
     <div class="cover__inner">
       <p class="cover__label">The Wedding of</p>
       <h1 class="cover__names">Qasmal &amp; Andin</h1>
@@ -34,9 +34,8 @@
   <!-- ============ MAIN INVITATION ============ -->
   <main class="invitation" id="invitation">
 
-    <!-- ---- HERO / OPENING & QURAN VERSE ---- -->
-    <section class="section section--hero">
-      <div class="ornament-top" aria-hidden="true"></div>
+    <!-- ---- BAND 1 (LIGHT CREAM): OPENING, VERSE & COUPLE ---- -->
+    <section class="section tone-light lace-top lace-bottom section--hero">
       <p class="bismillah" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
       <p class="opening-prayer">
         Dalam nama Allah, kami memulai sebuah perjalanan. Dengan iman sebagai
@@ -52,52 +51,52 @@
         tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”
       </p>
       <p class="verse__ref">(Surah Ar-Rum ayat 21)</p>
-    </section>
 
-    <!-- ---- GREETING ---- -->
-    <section class="section section--greeting">
+      <div class="divider-line" aria-hidden="true"></div>
+
       <p class="greeting">
         Dengan penuh rasa syukur, kami bermaksud mengundang
         Bapak/Ibu/Saudara/i untuk hadir dan menjadi bagian dari hari
         istimewa kami.
       </p>
-    </section>
 
-    <!-- ---- GROOM ---- -->
-    <section class="section section--person">
-      <div class="frame">
-        <div class="frame__img" style="background-image:url('img/peony-bg.jpg')"></div>
-        <img src="img/lace-frame.png" alt="" class="frame__lace" />
-        <div class="frame__content">
-          <h2 class="person__name">Qasmal Maulana, S.E.</h2>
-          <p class="person__parents-label">Putra dari</p>
-          <p class="person__meta">
-            Bapak Prof. Dr. Ir. Mohd Iqbal, M.T.<br>
-            &amp; Ibu Rina Maulina, S.E.
-          </p>
+      <!-- Groom -->
+      <div class="person-block">
+        <div class="frame">
+          <div class="frame__img" style="background-image:url('img/bg-maroon-petals.jpg')"></div>
+          <img src="img/lace-frame.png" alt="" class="frame__lace" />
+          <div class="frame__content">
+            <h2 class="person__name">Qasmal Maulana, S.E.</h2>
+            <p class="person__parents-label">Putra dari</p>
+            <p class="person__meta">
+              Bapak Prof. Dr. Ir. Mohd Iqbal, M.T.<br>
+              &amp; Ibu Rina Maulina, S.E.
+            </p>
+          </div>
         </div>
       </div>
+
       <div class="ampersand">&amp;</div>
-    </section>
 
-    <!-- ---- BRIDE ---- -->
-    <section class="section section--person">
-      <div class="frame">
-        <div class="frame__img" style="background-image:url('img/peony-bg.jpg')"></div>
-        <img src="img/lace-frame.png" alt="" class="frame__lace" />
-        <div class="frame__content">
-          <h2 class="person__name">Andini Anugrah Putri, S.Farm.</h2>
-          <p class="person__parents-label">Putri dari</p>
-          <p class="person__meta">
-            Bapak (Alm.) Mulyadi<br>
-            &amp; Ibu Reni Indrawati
-          </p>
+      <!-- Bride -->
+      <div class="person-block">
+        <div class="frame">
+          <div class="frame__img" style="background-image:url('img/bg-maroon-petals.jpg')"></div>
+          <img src="img/lace-frame.png" alt="" class="frame__lace" />
+          <div class="frame__content">
+            <h2 class="person__name">Andini Anugrah Putri, S.Farm.</h2>
+            <p class="person__parents-label">Putri dari</p>
+            <p class="person__meta">
+              Bapak (Alm.) Mulyadi<br>
+              &amp; Ibu Reni Indrawati
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ---- EVENT DETAILS ---- -->
-    <section class="section section--details">
+    <!-- ---- BAND 2 (MAROON PETALS): DETAIL KEGIATAN ---- -->
+    <section class="section tone-maroon section--details">
       <h3 class="section__title">Detail Kegiatan</h3>
 
       <div class="event">
@@ -122,8 +121,8 @@
       </div>
     </section>
 
-    <!-- ---- KETENTUAN / RULES ---- -->
-    <section class="section section--rules">
+    <!-- ---- BAND 3 (LIGHT CREAM): KETENTUAN & CATATAN UNTUK TAMU ---- -->
+    <section class="section tone-light lace-top lace-bottom section--notes">
       <h3 class="section__title">Ketentuan</h3>
       <div class="rules">
         <div class="rule">
@@ -135,10 +134,7 @@
           <span>Hindari menggunakan sepatu hak tinggi</span>
         </div>
       </div>
-    </section>
 
-    <!-- ---- CATATAN UNTUK TAMU ---- -->
-    <section class="section section--note">
       <div class="note-box">
         <h3 class="section__title">Catatan untuk Tamu</h3>
         <p>
@@ -155,8 +151,8 @@
       </div>
     </section>
 
-    <!-- ---- RSVP ---- -->
-    <section class="section section--rsvp">
+    <!-- ---- BAND 4 (MAROON PETALS): RSVP & DOA HARAPAN ---- -->
+    <section class="section tone-maroon section--rsvp">
       <h3 class="section__title">Konfirmasi Kehadiran</h3>
       <form id="rsvp-form" class="rsvp-form">
         <label class="radio">
@@ -171,10 +167,9 @@
         <button type="submit" class="btn btn--wide">Kirim Konfirmasi</button>
         <p class="rsvp-msg" id="rsvp-msg"></p>
       </form>
-    </section>
 
-    <!-- ---- DOA & HARAPAN ---- -->
-    <section class="section section--wishes">
+      <div class="divider-line divider-line--light" aria-hidden="true"></div>
+
       <h3 class="section__title">Doa &amp; Harapan</h3>
       <form id="wish-form" class="wish-form">
         <input type="text" name="nama" placeholder="Nama Anda" class="rsvp-input" required>
@@ -184,8 +179,8 @@
       <div id="wish-list" class="wish-list"><!-- populated by JS --></div>
     </section>
 
-    <!-- ---- CLOSING ---- -->
-    <section class="section section--closing">
+    <!-- ---- BAND 5 (LIGHT CREAM): CLOSING ---- -->
+    <section class="section tone-light lace-top lace-bottom section--closing">
       <p class="closing__text">
         Kehadiran dan doa restu Anda merupakan hadiah terindah bagi kami.
         Segala bentuk perhatian dan tanda kasih yang diberikan akan menjadi
