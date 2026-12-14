@@ -19,7 +19,7 @@ body{
   font-family:var(--font-serif);
   color:var(--text);
   background:var(--maroon-dark);
-  line-height:1.6;
+  line-height:1.65;
   -webkit-font-smoothing:antialiased;
 }
 
@@ -33,7 +33,9 @@ img{ max-width:100%; display:block; }
   display:flex;
   align-items:center;
   justify-content:center;
-  background:var(--maroon) url('../img/peony-bg.jpg') center/cover no-repeat;
+  background:
+    linear-gradient(rgba(74, 20, 32, 0.72), rgba(74, 20, 32, 0.78)),
+    var(--maroon) url('../img/peony-bg.jpg') center/cover no-repeat;
   color:var(--cream);
   text-align:center;
   padding:2rem;
@@ -52,13 +54,13 @@ img{ max-width:100%; display:block; }
 }
 .cover__names{
   font-family:var(--font-script);
-  font-size:3rem;
+  font-size:3.2rem;
   font-weight:400;
   line-height:1.1;
   margin:.5rem 0;
 }
 .cover__date{
-  letter-spacing:.3em;
+  letter-spacing:.25em;
   margin-bottom:2rem;
 }
 .cover__to{
@@ -67,7 +69,7 @@ img{ max-width:100%; display:block; }
 }
 #guest-name{
   font-family:var(--font-script);
-  font-size:1.6rem;
+  font-size:1.7rem;
   display:inline-block;
   margin-top:.3rem;
 }
@@ -101,8 +103,6 @@ img{ max-width:100%; display:block; }
   overflow:hidden;
 }
 
-/* Every section overlays the maroon background with the cream layer on top.
-   Adjust opacity so the floral background peeks through subtly. */
 .section{
   position:relative;
   padding:3rem 1.75rem;
@@ -113,7 +113,7 @@ img{ max-width:100%; display:block; }
 
 .section__title{
   font-family:var(--font-script);
-  font-size:2rem;
+  font-size:2.1rem;
   font-weight:400;
   color:var(--maroon);
   margin-bottom:1.25rem;
@@ -127,14 +127,27 @@ img{ max-width:100%; display:block; }
   color:var(--maroon);
   margin-bottom:1rem;
 }
-.verse{ font-style:italic; margin-bottom:.5rem; }
-.verse__ref{ font-size:.85rem; letter-spacing:.05em; color:var(--maroon); }
+.opening-prayer{
+  font-size:.98rem;
+  margin-bottom:1.25rem;
+}
+.verse{
+  font-style:italic;
+  font-size:.96rem;
+  margin-bottom:.5rem;
+}
+.verse__ref{
+  font-size:.85rem;
+  letter-spacing:.05em;
+  color:var(--maroon);
+  font-weight:600;
+}
 
 /* ---- GREETING ---- */
 .greeting{ font-size:1rem; }
 
 /* ---- PERSON FRAME ---- */
-.section--person{ padding-top:2.5rem; padding-bottom:2.5rem; }
+.section--person{ padding-top:2.25rem; padding-bottom:2.25rem; }
 
 .frame{
   position:relative;
@@ -152,44 +165,65 @@ img{ max-width:100%; display:block; }
   background-size:cover;
   background-position:center;
   border-radius:50% / 40%;
+  overflow:hidden;
 }
-.frame__lace{
+.frame__img::after{
+  content:"";
   position:absolute;
   inset:0;
+  background:rgba(58, 22, 30, 0.58);
+}
+.frame__lace{
+  position:relative;
+  z-index:1;
   width:100%;
   height:100%;
   object-fit:contain;
   pointer-events:none;
 }
 .frame__content{
-  position:relative;
+  position:absolute;
+  inset:0;
   z-index:2;
-  padding:2rem;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:2.25rem;
   color:var(--cream);
   text-align:center;
 }
 .person__name{
   font-family:var(--font-script);
-  font-size:2.2rem;
+  font-size:2.1rem;
   font-weight:400;
-  line-height:1.1;
-  margin-bottom:.5rem;
+  line-height:1.15;
+  margin-bottom:.4rem;
 }
-.person__meta{ font-size:.85rem; }
+.person__parents-label{
+  font-size:.8rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#EAD7A1;
+  margin-bottom:.2rem;
+}
+.person__meta{ font-size:.88rem; line-height:1.45; }
 
 .ampersand{
   font-family:var(--font-script);
   font-size:3rem;
   color:var(--gold);
-  margin:1rem 0;
+  margin:1rem auto 0;
+  line-height:1;
 }
 
 /* ---- EVENTS ---- */
 .event{ margin-bottom:2rem; }
+.event:last-child{ margin-bottom:0; }
 .event__icon{ width:48px; height:48px; margin:0 auto .5rem; object-fit:contain; }
 .event__name{
   font-family:var(--font-script);
-  font-size:1.6rem;
+  font-size:1.7rem;
   font-weight:400;
   color:var(--maroon);
 }
@@ -202,16 +236,26 @@ img{ max-width:100%; display:block; }
   align-items:center;
   gap:.75rem;
   justify-content:center;
+  font-size:.95rem;
 }
-.rule img{ width:28px; height:28px; }
+.rule img{ width:28px; height:28px; flex-shrink:0; }
 
 /* ---- NOTE BOX ---- */
 .note-box{
   border:2px double var(--gold);
   padding:1.5rem;
-  background:rgba(255,255,255,.4);
+  background:rgba(255,255,255,.55);
 }
-.note-box p{ font-size:.95rem; }
+.note-box p{
+  font-size:.95rem;
+  margin-bottom:.9rem;
+}
+.note-box p:last-child{ margin-bottom:0; }
+.note-box__closing{
+  font-style:italic;
+  font-weight:600;
+  color:var(--maroon);
+}
 
 /* ---- RSVP + WISHES FORMS ---- */
 .rsvp-form, .wish-form{
@@ -222,7 +266,7 @@ img{ max-width:100%; display:block; }
   margin:0 auto;
   text-align:left;
 }
-.radio{ display:flex; align-items:center; gap:.5rem; font-size:.95rem; }
+.radio{ display:flex; align-items:center; gap:.5rem; font-size:.95rem; cursor:pointer; }
 .rsvp-input,
 .wish-form input,
 .wish-form textarea{
@@ -230,7 +274,7 @@ img{ max-width:100%; display:block; }
   font-size:.95rem;
   padding:.65rem .9rem;
   border:1px solid rgba(107,30,46,.3);
-  background:rgba(255,255,255,.7);
+  background:rgba(255,255,255,.75);
   color:var(--text);
   border-radius:2px;
   width:100%;
@@ -248,7 +292,7 @@ img{ max-width:100%; display:block; }
   padding-right:.25rem;
 }
 .wish{
-  background:rgba(255,255,255,.6);
+  background:rgba(255,255,255,.65);
   border-left:3px solid var(--gold);
   padding:.6rem .8rem;
   font-size:.9rem;
@@ -257,14 +301,23 @@ img{ max-width:100%; display:block; }
 .wish strong{ color:var(--maroon); display:block; margin-bottom:.2rem; }
 
 /* ---- CLOSING ---- */
-.section--closing{ padding-bottom:4rem; }
-.closing__text{ margin-bottom:1rem; }
-.closing__thanks{ font-style:italic; margin-bottom:1rem; }
+.section--closing{ padding-bottom:4.5rem; }
+.closing__text{ margin-bottom:.9rem; font-size:.95rem; }
+.closing__prayer{ font-style:italic; margin-bottom:.9rem; font-size:.95rem; }
+.closing__thanks{ margin-bottom:1.25rem; font-size:.95rem; }
 .closing__names{
   font-family:var(--font-script);
-  font-size:2.5rem;
+  font-size:2.6rem;
   font-weight:400;
   color:var(--maroon);
+  line-height:1.1;
+}
+.closing__hashtag{
+  margin-top:.4rem;
+  font-size:.9rem;
+  letter-spacing:.12em;
+  color:var(--maroon);
+  font-weight:600;
 }
 
 /* ============ MUSIC TOGGLE ============ */
