@@ -7,8 +7,8 @@
   --gold-soft:   #EAD7A1;
   --text:        #3A2A2A;
 
-  --bg-cream-img:  url('../img/bg-cream-floral.jpg');
-  --bg-maroon-img: url('../img/bg-maroon-petals.jpg');
+  --bg-cream-img:  url('../img/bg-cream-floral.png');
+  --bg-maroon-img: url('../img/bg-maroon-petals.png');
 
   /* Repeating scalloped lace divider matching the mockup */
   --lace-border: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16' viewBox='0 0 48 16'%3E%3Cpath d='M0 16 C6 2, 18 2, 24 16 C30 2, 42 2, 48 16 Z' fill='%23F5F1E8'/%3E%3Ccircle cx='12' cy='10' r='1.6' fill='%236B1E2E'/%3E%3Ccircle cx='36' cy='10' r='1.6' fill='%236B1E2E'/%3E%3Ccircle cx='24' cy='12' r='1.1' fill='%23C9A227'/%3E%3C/svg%3E");
