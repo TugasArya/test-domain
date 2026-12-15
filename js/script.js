@@ -32,30 +32,31 @@ document.getElementById('music-toggle').addEventListener('click', function(){
   }
 });
 
-/* ============ 4. CINEMATIC SCROLL REVEAL & PARALLAX ============ */
+/* ============ 4. LIFEFLOW-STYLE SCROLL REVEAL & DEPTH PARALLAX ============ */
 (function(){
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const targets = Array.from(document.querySelectorAll('[data-cine]'));
+  const flowTargets = Array.from(document.querySelectorAll('[data-flow]'));
+  const parallaxTargets = Array.from(document.querySelectorAll('[data-parallax]'));
 
   if (prefersReduced || !('IntersectionObserver' in window)) {
-    targets.forEach((el) => el.classList.add('is-inview'));
+    flowTargets.forEach((el) => el.classList.add('is-visible'));
     return;
   }
 
-  document.documentElement.classList.add('cine-ready');
+  document.documentElement.classList.add('flow-ready');
 
-  // Stagger siblings inside the same section for an editorial pace
-  const sectionGroups = new Map();
-  targets.forEach((el) => {
-    const key = el.closest('section') || el.parentElement || document.body;
-    if (!sectionGroups.has(key)) sectionGroups.set(key, []);
-    sectionGroups.get(key).push(el);
+  // Stagger elements sequentially per section (Lifeflow cascading flow)
+  const groups = new Map();
+  flowTargets.forEach((el) => {
+    const section = el.closest('section') || el.parentElement || document.body;
+    if (!groups.has(section)) groups.set(section, []);
+    groups.get(section).push(el);
   });
 
-  sectionGroups.forEach((group) => {
-    group.forEach((el, idx) => {
-      const delayMs = Math.min(idx * 90, 450);
-      el.style.setProperty('--cine-delay', `${delayMs}ms`);
+  groups.forEach((items) => {
+    items.forEach((el, index) => {
+      const delay = Math.min(index * 110, 550);
+      el.style.setProperty('--flow-delay', `${delay}ms`);
     });
   });
 
@@ -63,34 +64,52 @@ document.getElementById('music-toggle').addEventListener('click', function(){
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-inview');
+          entry.target.classList.add('is-visible');
           observer.unobserve(entry.target);
         }
       });
     },
     {
-      threshold: 0.12,
-      rootMargin: '0px 0px -40px 0px'
+      threshold: 0.14,
+      rootMargin: '0px 0px -48px 0px'
     }
   );
 
-  targets.forEach((el) => observer.observe(el));
+  flowTargets.forEach((el) => observer.observe(el));
 
-  // Subtle background drift tied to scroll position (no filters or veils)
-  let ticking = false;
-  function updateParallax(){
-    const y = window.scrollY || window.pageYOffset || 0;
-    const shift = Math.max(-20, Math.min(20, (y % 400) * 0.04 - 8));
-    document.documentElement.style.setProperty('--bg-parallax-y', `${shift.toFixed(1)}px`);
-    ticking = false;
+  // Smooth RAF-lerped depth parallax on ornaments & frames
+  const currentOffsets = parallaxTargets.map(() => 0);
+  let rafId = null;
+
+  function tickParallax(){
+    const viewportCenter = window.innerHeight * 0.5;
+    let active = false;
+
+    parallaxTargets.forEach((el, i) => {
+      const speed = parseFloat(el.getAttribute('data-parallax')) || 0;
+      const rect = el.getBoundingClientRect();
+      const elCenter = rect.top + rect.height * 0.5;
+      const targetOffset = Math.max(-28, Math.min(28, (viewportCenter - elCenter) * speed));
+
+      currentOffsets[i] += (targetOffset - currentOffsets[i]) * 0.12;
+      if (Math.abs(targetOffset - currentOffsets[i]) > 0.05) {
+        active = true;
+      }
+      el.style.setProperty('--parallax-offset', `${currentOffsets[i].toFixed(2)}px`);
+    });
+
+    rafId = active ? window.requestAnimationFrame(tickParallax) : null;
   }
 
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      window.requestAnimationFrame(updateParallax);
-      ticking = true;
+  function onScrollOrResize(){
+    if (!rafId) {
+      rafId = window.requestAnimationFrame(tickParallax);
     }
-  }, { passive: true });
+  }
+
+  window.addEventListener('scroll', onScrollOrResize, { passive: true });
+  window.addEventListener('resize', onScrollOrResize, { passive: true });
+  onScrollOrResize();
 })();
 
 /* ============ 5. RSVP (demo only) ============ */
