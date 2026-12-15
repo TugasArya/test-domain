@@ -20,10 +20,9 @@
   --maroon-texture-opacity: 1; /* 0 = hidden, 1 = full image */
   --lace-opacity:           1; /* 0 = hidden, 1 = full lace */
 
-  /* Cinematic motion tuning */
-  --cine-ease:     cubic-bezier(0.22, 1, 0.36, 1);
-  --cine-duration: 1.05s;
-  --bg-parallax-y: 0px;
+  /* Lifeflow-inspired smooth motion curves */
+  --flow-ease:     cubic-bezier(0.16, 1, 0.3, 1);
+  --flow-duration: 0.95s;
 
   /* Typography */
   --font-script: 'Great Vibes', cursive;
@@ -57,14 +56,12 @@ img{ max-width:100%; display:block; }
 .tone-light::before{
   content:"";
   position:absolute;
-  inset:-24px 0;
+  inset:0;
   background-image:var(--bg-cream-img);
   background-size:cover;
   background-position:center;
   background-repeat:no-repeat;
   opacity:var(--cream-texture-opacity);
-  transform:translate3d(0, var(--bg-parallax-y), 0);
-  will-change:transform;
   pointer-events:none;
   z-index:0;
 }
@@ -89,14 +86,12 @@ img{ max-width:100%; display:block; }
 .tone-maroon::before{
   content:"";
   position:absolute;
-  inset:-24px 0;
+  inset:0;
   background-image:var(--bg-maroon-img);
   background-size:cover;
   background-position:center;
   background-repeat:no-repeat;
   opacity:var(--maroon-texture-opacity);
-  transform:translate3d(0, calc(var(--bg-parallax-y) * -0.75), 0);
-  will-change:transform;
   pointer-events:none;
   z-index:0;
 }
@@ -110,7 +105,7 @@ img{ max-width:100%; display:block; }
   z-index:1;
 }
 
-/* ============ FLIPPED LACE DIVIDER STRIP ============ */
+/* ============ STATIC FLIPPED LACE DIVIDER STRIP ============ */
 .lace-divider{
   position:relative;
   z-index:4;
@@ -136,13 +131,13 @@ img{ max-width:100%; display:block; }
   justify-content:center;
   text-align:center;
   padding:2rem;
-  transition:opacity .9s var(--cine-ease), visibility .9s var(--cine-ease), transform 1s var(--cine-ease);
+  transition:opacity .9s var(--flow-ease), visibility .9s var(--flow-ease), transform 1s var(--flow-ease);
 }
 .cover.is-hidden{
   opacity:0;
   visibility:hidden;
   pointer-events:none;
-  transform:scale(1.03);
+  transform:translateY(-16px) scale(1.02);
 }
 
 .cover__inner{ max-width:420px; }
@@ -189,13 +184,13 @@ img{ max-width:100%; display:block; }
   color:inherit;
   border-radius:2px;
   cursor:pointer;
-  transition:background .35s var(--cine-ease), color .35s var(--cine-ease), transform .35s var(--cine-ease);
+  transition:background .35s var(--flow-ease), color .35s var(--flow-ease), transform .35s var(--flow-ease);
   text-decoration:none;
 }
 .btn:hover{
   background:var(--gold);
   color:var(--maroon-dark);
-  transform:translateY(-1px);
+  transform:translateY(-2px);
 }
 .btn--small{ font-size:.75rem; padding:.5rem 1rem; margin-top:.8rem; }
 .btn--wide{ width:100%; }
@@ -437,12 +432,13 @@ img{ max-width:100%; display:block; }
   object-fit:contain;
 }
 
+/* Sized so all text fits comfortably inside the inner dotted border */
 .note-card{
   position:relative;
   width:100%;
   max-width:390px;
   margin:0 auto;
-  padding:2.4rem 2rem;
+  padding:3.35rem 2.85rem;
   color:#4A3E3E;
   overflow:hidden;
 }
@@ -464,26 +460,41 @@ img{ max-width:100%; display:block; }
 
 .note-card__title{
   font-family:var(--font-serif);
-  font-size:1.05rem;
+  font-size:.82rem;
   font-weight:600;
-  letter-spacing:.22em;
+  letter-spacing:.2em;
   text-transform:uppercase;
   color:#4A3E3E;
-  margin-bottom:1rem;
+  margin-bottom:.75rem;
 }
 
 .note-card p{
   font-style:italic;
-  font-size:.92rem;
-  line-height:1.55;
-  margin-bottom:.85rem;
+  font-size:.77rem;
+  line-height:1.48;
+  margin-bottom:.65rem;
 }
 
 .note-card p:last-child{ margin-bottom:0; }
 
 .note-card__closing{
   font-weight:600;
+  font-size:.8rem;
   color:var(--maroon);
+}
+
+@media (max-width: 390px){
+  .note-card{
+    padding:3rem 2.35rem;
+  }
+  .note-card__title{
+    font-size:.76rem;
+    letter-spacing:.16em;
+  }
+  .note-card p{
+    font-size:.72rem;
+    line-height:1.44;
+  }
 }
 
 /* ---- RSVP + WISHES (CREAM BAND) ---- */
@@ -566,67 +577,47 @@ img{ max-width:100%; display:block; }
   font-weight:600;
 }
 
-/* ============ CINEMATIC SCROLL ANIMATIONS ============ */
-.cine-ready [data-cine]{
+/* ============ LIFEFLOW-STYLE SCROLL CHOREOGRAPHY ============ */
+[data-parallax]{
+  transform:translate3d(0, var(--parallax-offset, 0px), 0);
+  will-change:transform;
+}
+
+.flow-ready [data-flow]{
   opacity:0;
   will-change:transform, opacity;
   transition:
-    opacity var(--cine-duration) var(--cine-ease) var(--cine-delay, 0ms),
-    transform var(--cine-duration) var(--cine-ease) var(--cine-delay, 0ms);
+    opacity var(--flow-duration) var(--flow-ease) var(--flow-delay, 0ms),
+    transform var(--flow-duration) var(--flow-ease) var(--flow-delay, 0ms);
 }
 
-.cine-ready [data-cine="rise"]{
-  transform:translate3d(0, 20px, 0);
+.flow-ready [data-flow="fade-up"]{
+  transform:translate3d(0, 32px, 0);
 }
 
-.cine-ready [data-cine="drift"]{
-  transform:translate3d(0, 12px, 0) scale(0.97);
+.flow-ready [data-flow="scale-in"]{
+  transform:translate3d(0, 20px, 0) scale(0.93);
 }
 
-.cine-ready [data-cine="panel"]{
-  transform:translate3d(0, 22px, 0) scale(1.015);
+.flow-ready [data-flow="card"]{
+  transform:translate3d(0, 38px, 0) scale(0.97);
 }
 
-.cine-ready [data-cine="lace"]{
-  opacity:var(--lace-opacity);
-  transform:scale3d(0.88, -1, 1);
-  transition:
-    opacity .9s var(--cine-ease) var(--cine-delay, 0ms),
-    transform 1.15s var(--cine-ease) var(--cine-delay, 0ms);
-}
-
-.cine-ready [data-cine].is-inview{
+.flow-ready [data-flow].is-visible{
   opacity:1;
-}
-
-.cine-ready [data-cine="rise"].is-inview,
-.cine-ready [data-cine="drift"].is-inview,
-.cine-ready [data-cine="panel"].is-inview{
   transform:translate3d(0, 0, 0) scale(1);
-}
-
-.cine-ready [data-cine="lace"].is-inview{
-  opacity:var(--lace-opacity);
-  transform:scale3d(1, -1, 1);
 }
 
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior:auto; }
-  .cine-ready [data-cine],
-  .cine-ready [data-cine].is-inview{
+  [data-parallax]{
+    transform:none;
+  }
+  .flow-ready [data-flow],
+  .flow-ready [data-flow].is-visible{
     opacity:1;
     transform:none;
     transition:none;
-  }
-  .lace-divider,
-  .cine-ready [data-cine="lace"],
-  .cine-ready [data-cine="lace"].is-inview{
-    transform:scaleY(-1);
-    transition:none;
-  }
-  .tone-light::before,
-  .tone-maroon::before{
-    transform:none;
   }
   .music-toggle.is-playing{
     animation:none;
