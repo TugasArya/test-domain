@@ -20,6 +20,11 @@
   --maroon-texture-opacity: 1; /* 0 = hidden, 1 = full image */
   --lace-opacity:           1; /* 0 = hidden, 1 = full lace */
 
+  /* Cinematic motion tuning */
+  --cine-ease:     cubic-bezier(0.22, 1, 0.36, 1);
+  --cine-duration: 1.05s;
+  --bg-parallax-y: 0px;
+
   /* Typography */
   --font-script: 'Great Vibes', cursive;
   --font-serif:  'Cormorant Garamond', serif;
@@ -52,12 +57,14 @@ img{ max-width:100%; display:block; }
 .tone-light::before{
   content:"";
   position:absolute;
-  inset:0;
+  inset:-24px 0;
   background-image:var(--bg-cream-img);
   background-size:cover;
   background-position:center;
   background-repeat:no-repeat;
   opacity:var(--cream-texture-opacity);
+  transform:translate3d(0, var(--bg-parallax-y), 0);
+  will-change:transform;
   pointer-events:none;
   z-index:0;
 }
@@ -82,12 +89,14 @@ img{ max-width:100%; display:block; }
 .tone-maroon::before{
   content:"";
   position:absolute;
-  inset:0;
+  inset:-24px 0;
   background-image:var(--bg-maroon-img);
   background-size:cover;
   background-position:center;
   background-repeat:no-repeat;
   opacity:var(--maroon-texture-opacity);
+  transform:translate3d(0, calc(var(--bg-parallax-y) * -0.75), 0);
+  will-change:transform;
   pointer-events:none;
   z-index:0;
 }
@@ -101,7 +110,7 @@ img{ max-width:100%; display:block; }
   z-index:1;
 }
 
-/* ============ LACE DIVIDER STRIP ============ */
+/* ============ FLIPPED LACE DIVIDER STRIP ============ */
 .lace-divider{
   position:relative;
   z-index:4;
@@ -113,6 +122,8 @@ img{ max-width:100%; display:block; }
   background-repeat:repeat-x;
   background-position:center;
   background-size:auto 100%;
+  transform:scaleY(-1);
+  transform-origin:center;
 }
 
 /* ============ COVER ============ */
@@ -125,9 +136,14 @@ img{ max-width:100%; display:block; }
   justify-content:center;
   text-align:center;
   padding:2rem;
-  transition:opacity .8s ease, visibility .8s;
+  transition:opacity .9s var(--cine-ease), visibility .9s var(--cine-ease), transform 1s var(--cine-ease);
 }
-.cover.is-hidden{ opacity:0; visibility:hidden; pointer-events:none; }
+.cover.is-hidden{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:scale(1.03);
+}
 
 .cover__inner{ max-width:420px; }
 
@@ -173,10 +189,14 @@ img{ max-width:100%; display:block; }
   color:inherit;
   border-radius:2px;
   cursor:pointer;
-  transition:background .3s, color .3s;
+  transition:background .35s var(--cine-ease), color .35s var(--cine-ease), transform .35s var(--cine-ease);
   text-decoration:none;
 }
-.btn:hover{ background:var(--gold); color:var(--maroon-dark); }
+.btn:hover{
+  background:var(--gold);
+  color:var(--maroon-dark);
+  transform:translateY(-1px);
+}
 .btn--small{ font-size:.75rem; padding:.5rem 1rem; margin-top:.8rem; }
 .btn--wide{ width:100%; }
 
@@ -544,6 +564,73 @@ img{ max-width:100%; display:block; }
   letter-spacing:.12em;
   color:var(--cream);
   font-weight:600;
+}
+
+/* ============ CINEMATIC SCROLL ANIMATIONS ============ */
+.cine-ready [data-cine]{
+  opacity:0;
+  will-change:transform, opacity;
+  transition:
+    opacity var(--cine-duration) var(--cine-ease) var(--cine-delay, 0ms),
+    transform var(--cine-duration) var(--cine-ease) var(--cine-delay, 0ms);
+}
+
+.cine-ready [data-cine="rise"]{
+  transform:translate3d(0, 20px, 0);
+}
+
+.cine-ready [data-cine="drift"]{
+  transform:translate3d(0, 12px, 0) scale(0.97);
+}
+
+.cine-ready [data-cine="panel"]{
+  transform:translate3d(0, 22px, 0) scale(1.015);
+}
+
+.cine-ready [data-cine="lace"]{
+  opacity:var(--lace-opacity);
+  transform:scale3d(0.88, -1, 1);
+  transition:
+    opacity .9s var(--cine-ease) var(--cine-delay, 0ms),
+    transform 1.15s var(--cine-ease) var(--cine-delay, 0ms);
+}
+
+.cine-ready [data-cine].is-inview{
+  opacity:1;
+}
+
+.cine-ready [data-cine="rise"].is-inview,
+.cine-ready [data-cine="drift"].is-inview,
+.cine-ready [data-cine="panel"].is-inview{
+  transform:translate3d(0, 0, 0) scale(1);
+}
+
+.cine-ready [data-cine="lace"].is-inview{
+  opacity:var(--lace-opacity);
+  transform:scale3d(1, -1, 1);
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .cine-ready [data-cine],
+  .cine-ready [data-cine].is-inview{
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+  .lace-divider,
+  .cine-ready [data-cine="lace"],
+  .cine-ready [data-cine="lace"].is-inview{
+    transform:scaleY(-1);
+    transition:none;
+  }
+  .tone-light::before,
+  .tone-maroon::before{
+    transform:none;
+  }
+  .music-toggle.is-playing{
+    animation:none;
+  }
 }
 
 /* ============ MUSIC TOGGLE ============ */
