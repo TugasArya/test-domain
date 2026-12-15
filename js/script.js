@@ -32,7 +32,68 @@ document.getElementById('music-toggle').addEventListener('click', function(){
   }
 });
 
-/* ============ 4. RSVP (demo only) ============ */
+/* ============ 4. CINEMATIC SCROLL REVEAL & PARALLAX ============ */
+(function(){
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const targets = Array.from(document.querySelectorAll('[data-cine]'));
+
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    targets.forEach((el) => el.classList.add('is-inview'));
+    return;
+  }
+
+  document.documentElement.classList.add('cine-ready');
+
+  // Stagger siblings inside the same section for an editorial pace
+  const sectionGroups = new Map();
+  targets.forEach((el) => {
+    const key = el.closest('section') || el.parentElement || document.body;
+    if (!sectionGroups.has(key)) sectionGroups.set(key, []);
+    sectionGroups.get(key).push(el);
+  });
+
+  sectionGroups.forEach((group) => {
+    group.forEach((el, idx) => {
+      const delayMs = Math.min(idx * 90, 450);
+      el.style.setProperty('--cine-delay', `${delayMs}ms`);
+    });
+  });
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-inview');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+
+  // Subtle background drift tied to scroll position (no filters or veils)
+  let ticking = false;
+  function updateParallax(){
+    const y = window.scrollY || window.pageYOffset || 0;
+    const shift = Math.max(-20, Math.min(20, (y % 400) * 0.04 - 8));
+    document.documentElement.style.setProperty('--bg-parallax-y', `${shift.toFixed(1)}px`);
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateParallax);
+      ticking = true;
+    }
+  }, { passive: true });
+})();
+
+/* ============ 5. RSVP (demo only) ============ */
 document.getElementById('rsvp-form').addEventListener('submit', function(e){
   e.preventDefault();
   const data = new FormData(this);
@@ -48,7 +109,7 @@ document.getElementById('rsvp-form').addEventListener('submit', function(e){
   // TODO: POST to Google Forms / Formspree / Firebase here.
 });
 
-/* ============ 5. WISHES WALL (localStorage demo) ============ */
+/* ============ 6. WISHES WALL (localStorage demo) ============ */
 const WISH_KEY = 'wedding-wishes-qasmal-andin';
 
 function escapeHTML(str){
