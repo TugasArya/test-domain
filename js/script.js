@@ -185,7 +185,7 @@ const FALLING_LEAVES_CONFIG = {
   enabled: true,                   // <-- ubah ke false untuk mematikan efek
   scope: 'all',                    // 'all' | 'maroon' | 'cover'
   countDesktop: 12,
-  countMobile: 7,
+  countMobile: 15,
   opacityMaroon: 0.24,             // transparansi di atas latar maroon / cover
   opacityCream: 0.16,              // transparansi di atas latar krem (lebih halus agar teks tetap jelas)
   speedY: [0.35, 0.9],
