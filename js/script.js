@@ -112,7 +112,47 @@ document.getElementById('music-toggle').addEventListener('click', function(){
   onScrollOrResize();
 })();
 
-/* ============ 5. RSVP (demo only) ============ */
+/* ============ 5. AMPLOP DIGITAL TOGGLE & COPY ============ */
+(function(){
+  const toggleBtn = document.getElementById('toggle-gift-cards');
+  const panel = document.getElementById('gift-cards-panel');
+
+  if (toggleBtn && panel) {
+    toggleBtn.addEventListener('click', () => {
+      const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+      panel.hidden = isExpanded;
+    });
+  }
+
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy') || '';
+      if (!text) return;
+
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      }
+
+      const original = btn.textContent;
+      btn.textContent = 'Copied';
+      btn.classList.add('is-copied');
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove('is-copied');
+      }, 1600);
+    });
+  });
+})();
+
+/* ============ 6. RSVP (demo only) ============ */
 document.getElementById('rsvp-form').addEventListener('submit', function(e){
   e.preventDefault();
   const data = new FormData(this);
@@ -128,7 +168,7 @@ document.getElementById('rsvp-form').addEventListener('submit', function(e){
   // TODO: POST to Google Forms / Formspree / Firebase here.
 });
 
-/* ============ 6. WISHES WALL (localStorage demo) ============ */
+/* ============ 7. WISHES WALL (localStorage demo) ============ */
 const WISH_KEY = 'wedding-wishes-qasmal-andin';
 
 function escapeHTML(str){
