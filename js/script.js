@@ -182,14 +182,16 @@ function escapeHTML(str){
 }
 /* ============ 8. CODE-CONTROLLED FALLING LEAVES (NO UI TOGGLE) ============ */
 const FALLING_LEAVES_CONFIG = {
-  enabled: true,              // <-- ubah ke false untuk mematikan efek
-  scope: 'maroon',            // 'cover' | 'maroon' | 'all'
-  countDesktop: 12,           // jumlah daun/kelopak di layar lebar
-  countMobile: 7,             // jumlah daun/kelopak di layar sempit
-  opacity: 0.22,              // transparansi agar teks tetap terbaca
-  speedY: [0.35, 0.9],        // kecepatan jatuh (px / frame)
-  swaySpeed: [0.008, 0.02],   // kecepatan goyang kiri-kanan
-  colors: ['#EAD7A1', '#C9A227', '#F5F1E8']
+  enabled: true,                   // <-- ubah ke false untuk mematikan efek
+  scope: 'all',                    // 'all' | 'maroon' | 'cover'
+  countDesktop: 12,
+  countMobile: 7,
+  opacityMaroon: 0.24,             // transparansi di atas latar maroon / cover
+  opacityCream: 0.16,              // transparansi di atas latar krem (lebih halus agar teks tetap jelas)
+  speedY: [0.35, 0.9],
+  swaySpeed: [0.008, 0.02],
+  colorsMaroon: ['#EAD7A1', '#C9A227', '#F5F1E8'],
+  colorsCream:  ['#6B1E2E', '#8F3B4A', '#9A7B3A']
 };
 
 (function initFallingLeaves(){
@@ -231,7 +233,7 @@ const FALLING_LEAVES_CONFIG = {
       phase: rand(0, Math.PI * 2),
       rot: rand(0, Math.PI * 2),
       rotSpeed: rand(-0.015, 0.015),
-      color: cfg.colors[Math.floor(Math.random() * cfg.colors.length)]
+      seed: Math.floor(Math.random() * 100)
     };
   }
 
@@ -285,16 +287,21 @@ const FALLING_LEAVES_CONFIG = {
   function drawLeaf(leaf){
     const swayX = Math.sin(leaf.phase) * leaf.swayAmp;
     const drawX = leaf.x + swayX;
+    const overMaroon = isPointOverMaroon(drawX, leaf.y);
 
-    if (cfg.scope === 'maroon' && !isPointOverMaroon(drawX, leaf.y)) {
+    if (cfg.scope === 'maroon' && !overMaroon) {
       return;
     }
+
+    const palette = overMaroon ? cfg.colorsMaroon : cfg.colorsCream;
+    const color = palette[leaf.seed % palette.length];
+    const alpha = overMaroon ? cfg.opacityMaroon : cfg.opacityCream;
 
     ctx.save();
     ctx.translate(drawX, leaf.y);
     ctx.rotate(leaf.rot);
-    ctx.globalAlpha = cfg.opacity;
-    ctx.fillStyle = leaf.color;
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color;
 
     ctx.beginPath();
     ctx.moveTo(0, -leaf.size * 0.6);
