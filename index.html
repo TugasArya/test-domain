@@ -111,13 +111,37 @@
       <div class="event" data-flow="fade-up">
         <img src="img/icon-akad.png" alt="" class="event__icon" onerror="this.style.display='none'" />
         <h4 class="event__name">AKAD NIKAH</h4>
-        <p class="event__meta">30 JANUARI 2027 &nbsp;|&nbsp; 08.00 – 10.00 WIB</p>
+        <p class="event__meta">30 JANUARI 2027 &nbsp;|&nbsp; 08.00 PM</p>
       </div>
 
       <div class="event" data-flow="fade-up">
         <img src="img/icon-resepsi.png" alt="" class="event__icon" onerror="this.style.display='none'" />
         <h4 class="event__name">RESEPSI</h4>
-        <p class="event__meta">30 JANUARI 2027 &nbsp;|&nbsp; 10.00 – 13.00 WIB</p>
+        <p class="event__meta">30 JANUARI 2027 &nbsp;|&nbsp; 10.00 PM</p>
+      </div>
+
+      <!-- Countdown -->
+      <div class="countdown" id="wedding-countdown" data-flow="fade-up" aria-live="polite">
+        <p class="countdown__label">Menuju Hari Bahagia</p>
+        <div class="countdown__grid">
+          <div class="countdown__box">
+            <span class="countdown__num" id="cd-days">00</span>
+            <span class="countdown__unit">Hari</span>
+          </div>
+          <div class="countdown__box">
+            <span class="countdown__num" id="cd-hours">00</span>
+            <span class="countdown__unit">Jam</span>
+          </div>
+          <div class="countdown__box">
+            <span class="countdown__num" id="cd-minutes">00</span>
+            <span class="countdown__unit">Menit</span>
+          </div>
+          <div class="countdown__box">
+            <span class="countdown__num" id="cd-seconds">00</span>
+            <span class="countdown__unit">Detik</span>
+          </div>
+        </div>
+        <p class="countdown__done" id="cd-done" hidden>Hari istimewa telah tiba.</p>
       </div>
 
       <div class="event event--location" data-flow="fade-up">
@@ -129,8 +153,6 @@
            target="_blank" rel="noopener">Lihat Peta</a>
       </div>
     </section>
-
-    <div class="lace-divider" aria-hidden="true"></div>
 
     <!-- ---- BAND 4 (MAROON PETALS): KETENTUAN & CATATAN UNTUK TAMU ---- -->
     <section class="section tone-maroon section--notes">
