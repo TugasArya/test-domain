@@ -57,7 +57,7 @@
           pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa
           tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih
           sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat
-          tanda-anda (kebesaran Allah) bagi kaum yang berpikir.”
+          tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”
         </p>
         <p class="verse__ref">(Surah Ar-Rum ayat 21)</p>
       </div>
@@ -172,7 +172,7 @@
 
     <div class="lace-divider" aria-hidden="true"></div>
 
-    <!-- ---- BAND 5 (LIGHT CREAM): RSVP & DOA HARAPAN ---- -->
+    <!-- ---- BAND 5 (LIGHT CREAM): RSVP, AMPLOP DIGITAL & DOA HARAPAN ---- -->
     <section class="section tone-light section--rsvp">
       <h3 class="section__title" data-flow="fade-up">Konfirmasi Kehadiran</h3>
       <form id="rsvp-form" class="rsvp-form" data-flow="fade-up">
@@ -191,6 +191,49 @@
 
       <div class="divider-line" aria-hidden="true"></div>
 
+      <!-- Amplop Digital di atas Doa & Harapan -->
+      <div class="gift-inline" id="amplop-digital" data-flow="card">
+        <h3 class="gift-inline__title">Amplop Digital</h3>
+        <p class="gift-inline__text">
+          Kehadiran dan doa restu Anda merupakan karunia yang sangat berarti bagi
+          kami. Apabila berkenan mengirimkan tanda kasih, silakan klik tombol di
+          bawah ini.
+        </p>
+        <button type="button" class="gift-cta" id="toggle-gift-cards" aria-expanded="false" aria-controls="gift-cards-panel">
+          Klik Disini <span aria-hidden="true">&rarr;</span>
+        </button>
+
+        <div class="gift-cards" id="gift-cards-panel" hidden>
+          <!-- BNI Card -->
+          <div class="bank-card">
+            <div class="bank-card__top">
+              <span class="bank-card__chip" aria-hidden="true"></span>
+              <span class="bank-card__brand bank-card__brand--bni">BNI</span>
+            </div>
+            <p class="bank-card__number" id="acc-bni">2109254176</p>
+            <div class="bank-card__bottom">
+              <span class="bank-card__holder">Qasmal Maulana</span>
+              <button type="button" class="copy-btn" data-copy="2109254176">Copy</button>
+            </div>
+          </div>
+
+          <!-- BCA Card -->
+          <div class="bank-card">
+            <div class="bank-card__top">
+              <span class="bank-card__chip" aria-hidden="true"></span>
+              <span class="bank-card__brand bank-card__brand--bca">BCA</span>
+            </div>
+            <p class="bank-card__number" id="acc-bca">5940911470</p>
+            <div class="bank-card__bottom">
+              <span class="bank-card__holder">Andini Anugrah Putri</span>
+              <button type="button" class="copy-btn" data-copy="5940911470">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider-line" aria-hidden="true"></div>
+
       <h3 class="section__title" data-flow="fade-up">Doa &amp; Harapan</h3>
       <form id="wish-form" class="wish-form" data-flow="fade-up">
         <input type="text" name="nama" placeholder="Nama Anda" class="rsvp-input" required>
@@ -198,51 +241,6 @@
         <button type="submit" class="btn btn--wide btn--dark-outline">Kirim</button>
       </form>
       <div id="wish-list" class="wish-list" data-flow="fade-up"><!-- populated by JS --></div>
-    </section>
-
-    <div class="lace-divider" aria-hidden="true"></div>
-
-    <!-- ---- BAND 5B (MAROON PETALS): AMPLOP DIGITAL ---- -->
-    <section class="section tone-maroon section--gift" id="amplop-digital">
-      <div class="gift-hero" data-flow="card">
-        <h3 class="gift-hero__title">Amplop Digital</h3>
-        <p class="gift-hero__text">
-          Doa restu Anda merupakan karunia yang sangat berarti bagi kami, dan
-          jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado
-          secara cashless.
-        </p>
-        <button type="button" class="gift-cta" id="toggle-gift-cards" aria-expanded="false" aria-controls="gift-cards-panel">
-          Klik Disini <span aria-hidden="true">&rarr;</span>
-        </button>
-      </div>
-
-      <div class="gift-cards" id="gift-cards-panel" hidden>
-        <!-- BNI Card -->
-        <div class="bank-card">
-          <div class="bank-card__top">
-            <span class="bank-card__chip" aria-hidden="true"></span>
-            <span class="bank-card__brand bank-card__brand--bni">BNI</span>
-          </div>
-          <p class="bank-card__number" id="acc-bni">2109254176</p>
-          <div class="bank-card__bottom">
-            <span class="bank-card__holder">Qasmal Maulana</span>
-            <button type="button" class="copy-btn" data-copy="2109254176">Copy</button>
-          </div>
-        </div>
-
-        <!-- BCA Card -->
-        <div class="bank-card">
-          <div class="bank-card__top">
-            <span class="bank-card__chip" aria-hidden="true"></span>
-            <span class="bank-card__brand bank-card__brand--bca">BCA</span>
-          </div>
-          <p class="bank-card__number" id="acc-bca">5940911470</p>
-          <div class="bank-card__bottom">
-            <span class="bank-card__holder">Andini Anugrah Putri</span>
-            <button type="button" class="copy-btn" data-copy="5940911470">Copy</button>
-          </div>
-        </div>
-      </div>
     </section>
 
     <div class="lace-divider" aria-hidden="true"></div>
