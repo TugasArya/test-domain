@@ -345,6 +345,48 @@ const FALLING_LEAVES_CONFIG = {
   rafId = window.requestAnimationFrame(frame);
 })();
 
+/* ============ 9. WEDDING COUNTDOWN (WIB / +07:00) ============ */
+(function initCountdown(){
+  const targetMs = new Date('2027-01-30T08:00:00+07:00').getTime();
+  const daysEl = document.getElementById('cd-days');
+  const hoursEl = document.getElementById('cd-hours');
+  const minutesEl = document.getElementById('cd-minutes');
+  const secondsEl = document.getElementById('cd-seconds');
+  const doneEl = document.getElementById('cd-done');
+
+  if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+  function pad(n){
+    return String(n).padStart(2, '0');
+  }
+
+  function update(){
+    const diff = targetMs - Date.now();
+    if (diff <= 0) {
+      daysEl.textContent = '00';
+      hoursEl.textContent = '00';
+      minutesEl.textContent = '00';
+      secondsEl.textContent = '00';
+      if (doneEl) doneEl.hidden = false;
+      return;
+    }
+
+    const totalSec = Math.floor(diff / 1000);
+    const days = Math.floor(totalSec / 86400);
+    const hours = Math.floor((totalSec % 86400) / 3600);
+    const minutes = Math.floor((totalSec % 3600) / 60);
+    const seconds = totalSec % 60;
+
+    daysEl.textContent = String(days);
+    hoursEl.textContent = pad(hours);
+    minutesEl.textContent = pad(minutes);
+    secondsEl.textContent = pad(seconds);
+  }
+
+  update();
+  window.setInterval(update, 1000);
+})();
+
 function renderWishes(){
   const list = document.getElementById('wish-list');
   const wishes = JSON.parse(localStorage.getItem(WISH_KEY) || '[]');
