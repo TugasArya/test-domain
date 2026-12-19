@@ -408,6 +408,66 @@ img{ max-width:100%; display:block; }
   color:var(--muted-dark);
 }
 
+/* ---- COUNTDOWN (DETAIL KEGIATAN) ---- */
+.countdown{
+  max-width:340px;
+  margin:0 auto 2.15rem;
+  padding:1rem .85rem;
+  border-radius:20px;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(107,30,46,.22);
+  box-shadow:0 8px 20px rgba(58,42,42,.08);
+}
+
+.countdown__label{
+  font-style:italic;
+  font-size:.88rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--maroon);
+  margin-bottom:.7rem;
+}
+
+.countdown__grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:.45rem;
+}
+
+.countdown__box{
+  background:rgba(245,241,232,.9);
+  border:1px solid rgba(201,162,39,.45);
+  border-radius:12px;
+  padding:.55rem .25rem;
+}
+
+.countdown__num{
+  display:block;
+  font-family:var(--font-serif);
+  font-size:1.35rem;
+  font-weight:600;
+  line-height:1.1;
+  color:var(--text);
+  font-variant-numeric:tabular-nums;
+}
+
+.countdown__unit{
+  display:block;
+  font-size:.74rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted-dark);
+  margin-top:.2rem;
+}
+
+.countdown__done{
+  margin-top:.65rem;
+  font-style:italic;
+  font-size:.9rem;
+  color:var(--maroon);
+  font-weight:600;
+}
+
 /* ---- KETENTUAN & CATATAN (MAROON BAND) ---- */
 .rules-grid{
   display:grid;
