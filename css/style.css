@@ -760,6 +760,27 @@ img{ max-width:100%; display:block; }
     animation:none;
   }
 }
+/* ============ OPTIONAL FALLING LEAVES LAYER ============ */
+.falling-leaves-canvas{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  pointer-events:none;
+  z-index:45; /* di bawah music-toggle (50), di atas konten */
+  opacity:0;
+  transition:opacity .45s var(--flow-ease);
+}
+
+.falling-leaves-canvas.is-active{
+  opacity:1;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .falling-leaves-canvas{
+    display:none !important;
+  }
+}
 
 /* ============ MUSIC TOGGLE ============ */
 .music-toggle{
