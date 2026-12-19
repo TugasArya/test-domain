@@ -180,6 +180,163 @@ function escapeHTML(str){
     "'": '&#39;'
   }[ch]));
 }
+/* ============ 8. CODE-CONTROLLED FALLING LEAVES (NO UI TOGGLE) ============ */
+const FALLING_LEAVES_CONFIG = {
+  enabled: true,              // <-- ubah ke false untuk mematikan efek
+  scope: 'maroon',            // 'cover' | 'maroon' | 'all'
+  countDesktop: 12,           // jumlah daun/kelopak di layar lebar
+  countMobile: 7,             // jumlah daun/kelopak di layar sempit
+  opacity: 0.22,              // transparansi agar teks tetap terbaca
+  speedY: [0.35, 0.9],        // kecepatan jatuh (px / frame)
+  swaySpeed: [0.008, 0.02],   // kecepatan goyang kiri-kanan
+  colors: ['#EAD7A1', '#C9A227', '#F5F1E8']
+};
+
+(function initFallingLeaves(){
+  const cfg = FALLING_LEAVES_CONFIG;
+  if (!cfg.enabled) return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'falling-leaves-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const coverEl = document.getElementById('cover');
+  const maroonSections = Array.from(document.querySelectorAll('.tone-maroon'));
+
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let rafId = null;
+  let leaves = [];
+
+  function rand(min, max){
+    return min + Math.random() * (max - min);
+  }
+
+  function createLeaf(randomY = false){
+    return {
+      x: rand(0, width || window.innerWidth),
+      y: randomY ? rand(-height, height) : rand(-60, -15),
+      size: rand(7, 14),
+      speedY: rand(cfg.speedY[0], cfg.speedY[1]),
+      swayAmp: rand(10, 26),
+      swaySpeed: rand(cfg.swaySpeed[0], cfg.swaySpeed[1]),
+      phase: rand(0, Math.PI * 2),
+      rot: rand(0, Math.PI * 2),
+      rotSpeed: rand(-0.015, 0.015),
+      color: cfg.colors[Math.floor(Math.random() * cfg.colors.length)]
+    };
+  }
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const targetCount = width < 600 ? cfg.countMobile : cfg.countDesktop;
+    if (!leaves.length) {
+      leaves = Array.from({ length: targetCount }, () => createLeaf(true));
+    } else if (leaves.length !== targetCount) {
+      leaves = leaves.slice(0, targetCount);
+      while (leaves.length < targetCount) leaves.push(createLeaf(true));
+    }
+  }
+
+  function isPointOverMaroon(x, y){
+    const coverOpen = coverEl && coverEl.classList.contains('is-hidden');
+    if (coverEl && !coverOpen) {
+      const r = coverEl.getBoundingClientRect();
+      return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+    }
+
+    return maroonSections.some((sec) => {
+      const r = sec.getBoundingClientRect();
+      return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+    });
+  }
+
+  function shouldShowCanvas(){
+    if (document.hidden) return false;
+    const coverOpen = !coverEl || coverEl.classList.contains('is-hidden');
+
+    if (cfg.scope === 'all') return true;
+    if (cfg.scope === 'cover') return !coverOpen;
+    if (cfg.scope === 'maroon') {
+      if (!coverOpen) return true;
+      const vh = window.innerHeight;
+      return maroonSections.some((sec) => {
+        const r = sec.getBoundingClientRect();
+        return r.bottom > 0 && r.top < vh;
+      });
+    }
+    return false;
+  }
+
+  function drawLeaf(leaf){
+    const swayX = Math.sin(leaf.phase) * leaf.swayAmp;
+    const drawX = leaf.x + swayX;
+
+    if (cfg.scope === 'maroon' && !isPointOverMaroon(drawX, leaf.y)) {
+      return;
+    }
+
+    ctx.save();
+    ctx.translate(drawX, leaf.y);
+    ctx.rotate(leaf.rot);
+    ctx.globalAlpha = cfg.opacity;
+    ctx.fillStyle = leaf.color;
+
+    ctx.beginPath();
+    ctx.moveTo(0, -leaf.size * 0.6);
+    ctx.quadraticCurveTo(leaf.size * 0.65, 0, 0, leaf.size * 0.65);
+    ctx.quadraticCurveTo(-leaf.size * 0.65, 0, 0, -leaf.size * 0.6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function frame(){
+    const visible = shouldShowCanvas();
+    canvas.classList.toggle('is-active', visible);
+
+    if (visible) {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < leaves.length; i++) {
+        const leaf = leaves[i];
+        leaf.y += leaf.speedY;
+        leaf.phase += leaf.swaySpeed;
+        leaf.rot += leaf.rotSpeed;
+
+        if (leaf.y > height + 30) {
+          leaves[i] = createLeaf(false);
+        }
+        drawLeaf(leaf);
+      }
+    }
+
+    rafId = window.requestAnimationFrame(frame);
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !rafId) {
+      rafId = window.requestAnimationFrame(frame);
+    }
+  });
+
+  rafId = window.requestAnimationFrame(frame);
+})();
 
 function renderWishes(){
   const list = document.getElementById('wish-list');
