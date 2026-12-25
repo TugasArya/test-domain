@@ -13,7 +13,6 @@ document.getElementById('open-invitation').addEventListener('click', () => {
   document.getElementById('cover').classList.add('is-hidden');
   document.getElementById('invitation').scrollIntoView({ behavior: 'smooth' });
 
-  // start music on user interaction (autoplay policy)
   const audio = document.getElementById('bg-music');
   audio.play().then(() => {
     document.getElementById('music-toggle').classList.add('is-playing');
@@ -32,7 +31,7 @@ document.getElementById('music-toggle').addEventListener('click', function(){
   }
 });
 
-/* ============ 4. LIFEFLOW-STYLE SCROLL REVEAL & DEPTH PARALLAX ============ */
+/* ============ 4. SCROLL REVEAL & DEPTH PARALLAX ============ */
 (function(){
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const flowTargets = Array.from(document.querySelectorAll('[data-flow]'));
@@ -45,7 +44,6 @@ document.getElementById('music-toggle').addEventListener('click', function(){
 
   document.documentElement.classList.add('flow-ready');
 
-  // Stagger elements sequentially per section (Lifeflow cascading flow)
   const groups = new Map();
   flowTargets.forEach((el) => {
     const section = el.closest('section') || el.parentElement || document.body;
@@ -77,7 +75,6 @@ document.getElementById('music-toggle').addEventListener('click', function(){
 
   flowTargets.forEach((el) => observer.observe(el));
 
-  // Smooth RAF-lerped depth parallax on ornaments & frames
   const currentOffsets = parallaxTargets.map(() => 0);
   let rafId = null;
 
@@ -164,8 +161,6 @@ document.getElementById('rsvp-form').addEventListener('submit', function(e){
       ? `Terima kasih! Konfirmasi (${status}, ${count} orang) diterima.`
       : `Terima kasih atas konfirmasinya (${status}).`;
   this.reset();
-
-  // TODO: POST to Google Forms / Formspree / Firebase here.
 });
 
 /* ============ 7. WISHES WALL (localStorage demo) ============ */
@@ -180,14 +175,37 @@ function escapeHTML(str){
     "'": '&#39;'
   }[ch]));
 }
-/* ============ 8. CODE-CONTROLLED FALLING LEAVES (NO UI TOGGLE) ============ */
+
+function renderWishes(){
+  const list = document.getElementById('wish-list');
+  const wishes = JSON.parse(localStorage.getItem(WISH_KEY) || '[]');
+  list.innerHTML = wishes.map(w =>
+    `<div class="wish"><strong>${escapeHTML(w.nama)}</strong>${escapeHTML(w.pesan)}</div>`
+  ).join('');
+}
+
+document.getElementById('wish-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  const data = new FormData(this);
+  const nama = String(data.get('nama') || '').trim();
+  const pesan = String(data.get('pesan') || '').trim();
+  if (!nama || !pesan) return;
+
+  const wishes = JSON.parse(localStorage.getItem(WISH_KEY) || '[]');
+  wishes.unshift({ nama, pesan });
+  localStorage.setItem(WISH_KEY, JSON.stringify(wishes));
+  this.reset();
+  renderWishes();
+});
+
+/* ============ 8. CODE-CONTROLLED FALLING LEAVES ============ */
 const FALLING_LEAVES_CONFIG = {
-  enabled: true,                   // <-- ubah ke false untuk mematikan efek
-  scope: 'all',                    // 'all' | 'maroon' | 'cover'
+  enabled: true,
+  scope: 'all',
   countDesktop: 12,
-  countMobile: 15,
-  opacityMaroon: 0.24,             // transparansi di atas latar maroon / cover
-  opacityCream: 0.16,              // transparansi di atas latar krem (lebih halus agar teks tetap jelas)
+  countMobile: 7,
+  opacityMaroon: 0.24,
+  opacityCream: 0.16,
   speedY: [0.35, 0.9],
   swaySpeed: [0.008, 0.02],
   colorsMaroon: ['#EAD7A1', '#C9A227', '#F5F1E8'],
@@ -197,9 +215,7 @@ const FALLING_LEAVES_CONFIG = {
 (function initFallingLeaves(){
   const cfg = FALLING_LEAVES_CONFIG;
   if (!cfg.enabled) return;
-
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const canvas = document.createElement('canvas');
   canvas.className = 'falling-leaves-canvas';
@@ -289,9 +305,7 @@ const FALLING_LEAVES_CONFIG = {
     const drawX = leaf.x + swayX;
     const overMaroon = isPointOverMaroon(drawX, leaf.y);
 
-    if (cfg.scope === 'maroon' && !overMaroon) {
-      return;
-    }
+    if (cfg.scope === 'maroon' && !overMaroon) return;
 
     const palette = overMaroon ? cfg.colorsMaroon : cfg.colorsCream;
     const color = palette[leaf.seed % palette.length];
@@ -324,9 +338,7 @@ const FALLING_LEAVES_CONFIG = {
         leaf.phase += leaf.swaySpeed;
         leaf.rot += leaf.rotSpeed;
 
-        if (leaf.y > height + 30) {
-          leaves[i] = createLeaf(false);
-        }
+        if (leaf.y > height + 30) leaves[i] = createLeaf(false);
         drawLeaf(leaf);
       }
     }
@@ -356,9 +368,7 @@ const FALLING_LEAVES_CONFIG = {
 
   if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
 
-  function pad(n){
-    return String(n).padStart(2, '0');
-  }
+  function pad(n){ return String(n).padStart(2, '0'); }
 
   function update(){
     const diff = targetMs - Date.now();
@@ -372,43 +382,14 @@ const FALLING_LEAVES_CONFIG = {
     }
 
     const totalSec = Math.floor(diff / 1000);
-    const days = Math.floor(totalSec / 86400);
-    const hours = Math.floor((totalSec % 86400) / 3600);
-    const minutes = Math.floor((totalSec % 3600) / 60);
-    const seconds = totalSec % 60;
-
-    daysEl.textContent = String(days);
-    hoursEl.textContent = pad(hours);
-    minutesEl.textContent = pad(minutes);
-    secondsEl.textContent = pad(seconds);
+    daysEl.textContent = String(Math.floor(totalSec / 86400));
+    hoursEl.textContent = pad(Math.floor((totalSec % 86400) / 3600));
+    minutesEl.textContent = pad(Math.floor((totalSec % 3600) / 60));
+    secondsEl.textContent = pad(totalSec % 60);
   }
 
   update();
   window.setInterval(update, 1000);
 })();
-
-function renderWishes(){
-  const list = document.getElementById('wish-list');
-  const wishes = JSON.parse(localStorage.getItem(WISH_KEY) || '[]');
-  list.innerHTML = wishes.map(w =>
-    `<div class="wish"><strong>${escapeHTML(w.nama)}</strong>${escapeHTML(w.pesan)}</div>`
-  ).join('');
-}
-
-document.getElementById('wish-form').addEventListener('submit', function(e){
-  e.preventDefault();
-  const data = new FormData(this);
-  const nama = String(data.get('nama') || '').trim();
-  const pesan = String(data.get('pesan') || '').trim();
-  if (!nama || !pesan) return;
-
-  const wishes = JSON.parse(localStorage.getItem(WISH_KEY) || '[]');
-  wishes.unshift({ nama, pesan });
-  localStorage.setItem(WISH_KEY, JSON.stringify(wishes));
-  this.reset();
-  renderWishes();
-
-  // TODO: replace localStorage with Firebase/Supabase for cross-device persistence.
-});
 
 renderWishes();
