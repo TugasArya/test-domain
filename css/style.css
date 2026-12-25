@@ -472,102 +472,119 @@ img{ max-width:100%; display:block; }
 /* ---- DETAIL KEGIATAN (CREAM BAND) ---- */
 .section--details .section__title{
   font-style:italic;
-  font-size:2rem;
-  color:var(--text);
-  margin-bottom:1.75rem;
+  font-size:2.1rem;
+  color:#2B1D1D;
+  margin-bottom:1.85rem;
 }
 
 .event{ margin-bottom:2rem; }
 .event:last-child{ margin-bottom:0; }
 
 .event__icon{
-  width:44px;
-  height:44px;
-  margin:0 auto .6rem;
+  width:46px;
+  height:46px;
+  margin:0 auto .65rem;
   object-fit:contain;
 }
 
 .event__name{
   font-family:var(--font-serif);
-  font-size:.95rem;
-  font-weight:600;
+  font-size:1rem;
+  font-weight:700;
   letter-spacing:.22em;
   text-transform:uppercase;
-  color:var(--text);
-  margin-bottom:.45rem;
+  color:#2B1D1D;
+  margin-bottom:.4rem;
 }
 
 .event__meta{
-  font-size:.88rem;
+  font-family:var(--font-serif);
+  font-size:.94rem;
+  font-weight:600;
   letter-spacing:.12em;
-  color:var(--muted-dark);
+  color:#3A2A2A;
 }
 
 .event__venue{
-  font-size:.9rem;
+  font-family:var(--font-serif);
+  font-size:.95rem;
+  font-weight:700;
   letter-spacing:.12em;
   text-transform:uppercase;
-  color:var(--muted-dark);
+  color:#3A2A2A;
 }
 
-/* ---- COUNTDOWN (DETAIL KEGIATAN) ---- */
+/* ---- COUNTDOWN (TANPA BORDER, FONT KONSISTEN) ---- */
 .countdown{
-  max-width:340px;
-  margin:0 auto 2.15rem;
-  padding:1rem .85rem;
-  border-radius:20px;
-  background:rgba(255,255,255,.72);
-  border:1px solid rgba(107,30,46,.22);
-  box-shadow:0 8px 20px rgba(58,42,42,.08);
+  max-width:360px;
+  margin:0 auto 2.2rem;
+  padding:1.15rem .9rem;
+  border-radius:18px;
+  background:rgba(255,255,255,.76);
+  border:none;
+  box-shadow:0 8px 20px rgba(58,42,42,.06);
+  font-family:var(--font-serif);
+}
+
+.countdown__icon{
+  width:44px;
+  height:44px;
+  margin:0 auto .55rem;
+  object-fit:contain;
 }
 
 .countdown__label{
+  font-family:var(--font-serif);
   font-style:italic;
-  font-size:.88rem;
-  letter-spacing:.12em;
+  font-size:.92rem;
+  font-weight:700;
+  letter-spacing:.18em;
   text-transform:uppercase;
   color:var(--maroon);
-  margin-bottom:.7rem;
+  margin-bottom:.8rem;
 }
 
 .countdown__grid{
   display:grid;
   grid-template-columns:repeat(4, 1fr);
-  gap:.45rem;
+  gap:.5rem;
 }
 
 .countdown__box{
-  background:rgba(245,241,232,.9);
-  border:1px solid rgba(201,162,39,.45);
+  background:rgba(245,241,232,.92);
+  border:none;
   border-radius:12px;
-  padding:.55rem .25rem;
+  padding:.6rem .25rem;
 }
 
 .countdown__num{
   display:block;
   font-family:var(--font-serif);
-  font-size:1.35rem;
-  font-weight:600;
-  line-height:1.1;
-  color:var(--text);
+  font-size:1.4rem;
+  font-weight:700;
+  line-height:1.15;
+  color:#2B1D1D;
   font-variant-numeric:tabular-nums;
 }
 
 .countdown__unit{
   display:block;
-  font-size:.74rem;
-  letter-spacing:.08em;
+  font-family:var(--font-serif);
+  font-size:.76rem;
+  font-weight:600;
+  letter-spacing:.14em;
   text-transform:uppercase;
-  color:var(--muted-dark);
-  margin-top:.2rem;
+  color:#4A3A3A;
+  margin-top:.22rem;
 }
 
 .countdown__done{
-  margin-top:.65rem;
+  margin-top:.7rem;
+  font-family:var(--font-serif);
   font-style:italic;
-  font-size:.9rem;
+  font-size:.95rem;
   color:var(--maroon);
-  font-weight:600;
+  font-weight:700;
 }
 
 /* ---- KETENTUAN & CATATAN (MAROON BAND) ---- */
