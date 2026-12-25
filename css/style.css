@@ -16,11 +16,11 @@
   --bg-lace-img:   url('../img/lace-divider.png');
 
   /* === MANUAL OPACITY DIALS === */
-  --cream-texture-opacity:  1; /* 0 = hidden, 1 = full image */
-  --maroon-texture-opacity: 1; /* 0 = hidden, 1 = full image */
-  --lace-opacity:           1; /* 0 = hidden, 1 = full lace */
+  --cream-texture-opacity:  1;
+  --maroon-texture-opacity: 1;
+  --lace-opacity:           1;
 
-  /* Lifeflow-inspired smooth motion curves */
+  /* Smooth motion curves */
   --flow-ease:     cubic-bezier(0.16, 1, 0.3, 1);
   --flow-duration: 0.95s;
 
@@ -66,10 +66,6 @@ img{ max-width:100%; display:block; }
   z-index:0;
 }
 
-.tone-light::after{
-  content:none;
-}
-
 .tone-light > *{
   position:relative;
   z-index:1;
@@ -94,10 +90,6 @@ img{ max-width:100%; display:block; }
   opacity:var(--maroon-texture-opacity);
   pointer-events:none;
   z-index:0;
-}
-
-.tone-maroon::after{
-  content:none;
 }
 
 .tone-maroon > *{
@@ -264,7 +256,7 @@ img{ max-width:100%; display:block; }
   margin:2.25rem auto;
 }
 
-/* ---- HERO, MONOGRAM & VERSE (FIXED TO MATCH REFERENCE) ---- */
+/* ---- HERO, MONOGRAM & VERSE ---- */
 .section--hero{
   position:relative;
   padding:3.4rem 1.35rem 3.2rem;
@@ -282,50 +274,38 @@ img{ max-width:100%; display:block; }
   max-width:390px;
 }
 
-/* Solid maroon top bar + downward-pointing triangle/scallop teeth */
+/* Cross-browser maroon top strip with cream downward triangles */
 .hero-top-trim{
   position:absolute;
   top:0;
   left:0;
   right:0;
-  height:26px;
+  height:24px;
   z-index:4;
   pointer-events:none;
-  background:
-    linear-gradient(to bottom, var(--maroon) 0 11px, transparent 11px),
-    repeating-linear-gradient(
-      90deg,
-      var(--maroon) 0 11px,
-      transparent 11px 22px
-    );
-  -webkit-mask-image:
-    linear-gradient(#000, #000) top / 100% 11px no-repeat,
-    conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) 0 11px / 22px 15px repeat-x;
-  mask-image:
-    linear-gradient(#000, #000) top / 100% 11px no-repeat,
-    conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) 0 11px / 22px 15px repeat-x;
+  background-color:var(--maroon);
+  background-image:
+    linear-gradient(135deg, var(--cream) 50%, transparent 50%),
+    linear-gradient(225deg, var(--cream) 50%, transparent 50%);
+  background-position:0 100%, 0 100%;
+  background-size:20px 12px;
+  background-repeat:repeat-x;
 }
 
-/* Side floral clusters pinned cleanly to top corners */
 .hero-floral{
   position:absolute;
-  top:22px;
-  width:112px;
+  top:20px;
+  width:108px;
   max-width:28%;
   height:auto;
+  object-fit:contain;
   pointer-events:none;
   z-index:1;
   filter:drop-shadow(0 5px 9px rgba(58,42,42,.16));
 }
 
-.hero-floral--left{
-  left:-6px;
-}
-
-.hero-floral--right{
-  right:-6px;
-  transform:scaleX(-1);
-}
+.hero-floral--left{ left:-4px; }
+.hero-floral--right{ right:-4px; transform:scaleX(-1); }
 
 .qa-monogram{
   width:86px;
@@ -395,6 +375,56 @@ img{ max-width:100%; display:block; }
     font-size:.88rem;
   }
 }
+
+/* ---- COUPLE (MAROON BAND) ---- */
+.person-block{ margin:0 auto; }
+
+.lace-frame-box{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  max-width:220px;
+  aspect-ratio:3 / 4;
+  margin:0 auto 1.1rem;
+}
+
+.lace-frame-img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+.person__name{
+  font-family:var(--font-script);
+  font-size:2.15rem;
+  font-weight:400;
+  color:var(--cream);
+  line-height:1.15;
+  margin-bottom:.35rem;
+}
+
+.person__parents-label{
+  font-style:italic;
+  font-size:.9rem;
+  color:var(--gold-soft);
+  margin-bottom:.2rem;
+}
+
+.person__meta{
+  font-size:.9rem;
+  color:var(--cream);
+  line-height:1.45;
+}
+
+.ampersand{
+  font-family:var(--font-script);
+  font-size:2.4rem;
+  color:var(--cream);
+  margin:1.5rem auto;
+  line-height:1;
+}
+
 /* ---- DETAIL KEGIATAN (CREAM BAND) ---- */
 .section--details .section__title{
   font-style:italic;
@@ -520,7 +550,6 @@ img{ max-width:100%; display:block; }
   object-fit:contain;
 }
 
-/* Sized so all text fits comfortably inside the inner dotted border */
 .note-card{
   position:relative;
   width:100%;
@@ -569,6 +598,11 @@ img{ max-width:100%; display:block; }
   font-weight:600;
   font-size:.8rem;
   color:var(--maroon);
+}
+
+.botanical-sprig--bottom{
+  width:64px;
+  margin:1.75rem auto 0;
 }
 
 @media (max-width: 390px){
@@ -622,7 +656,6 @@ img{ max-width:100%; display:block; }
   font-weight:600;
 }
 
-/* Amplop Digital selaras dengan font & nuansa krem */
 .gift-inline{
   max-width:360px;
   margin:0 auto;
@@ -802,7 +835,7 @@ img{ max-width:100%; display:block; }
   font-weight:600;
 }
 
-/* ============ LIFEFLOW-STYLE SCROLL CHOREOGRAPHY ============ */
+/* ============ SCROLL CHOREOGRAPHY ============ */
 [data-parallax]{
   transform:translate3d(0, var(--parallax-offset, 0px), 0);
   will-change:transform;
@@ -835,19 +868,16 @@ img{ max-width:100%; display:block; }
 
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior:auto; }
-  [data-parallax]{
-    transform:none;
-  }
+  [data-parallax]{ transform:none; }
   .flow-ready [data-flow],
   .flow-ready [data-flow].is-visible{
     opacity:1;
     transform:none;
     transition:none;
   }
-  .music-toggle.is-playing{
-    animation:none;
-  }
+  .music-toggle.is-playing{ animation:none; }
 }
+
 /* ============ OPTIONAL FALLING LEAVES LAYER ============ */
 .falling-leaves-canvas{
   position:fixed;
@@ -855,7 +885,7 @@ img{ max-width:100%; display:block; }
   width:100vw;
   height:100vh;
   pointer-events:none;
-  z-index:45; /* di bawah music-toggle (50), di atas konten */
+  z-index:45;
   opacity:0;
   transition:opacity .45s var(--flow-ease);
 }
