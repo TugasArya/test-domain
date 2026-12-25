@@ -392,4 +392,102 @@ const FALLING_LEAVES_CONFIG = {
   window.setInterval(update, 1000);
 })();
 
+/* ============ 10. TYPEWRITER FOR OPENING PRAYER & AR-RUM VERSE ============ */
+(function initTypewriter(){
+  const targets = Array.from(document.querySelectorAll('[data-typewriter]'));
+  if (!targets.length) return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const items = targets.map((el) => {
+    const rawText = el.textContent.replace(/\s+/g, ' ').trim();
+    const refText = el.getAttribute('data-typewriter-ref') || '';
+    const refEl = refText ? document.createElement('span') : null;
+    if (refEl) {
+      refEl.className = 'verse__ref';
+      refEl.textContent = refText;
+    }
+
+    if (prefersReduced) {
+      el.textContent = rawText;
+      if (refEl) el.appendChild(refEl);
+      return null;
+    }
+
+    // Reserve approximate height so layout doesn't jump when typing starts
+    el.style.minHeight = `${el.offsetHeight}px`;
+    el.textContent = '';
+    el.dataset.typedDone = '0';
+
+    return { el, rawText, refEl };
+  }).filter(Boolean);
+
+  if (!items.length) return;
+
+  function typeElement(item, speedMs = 26, onDone){
+    const { el, rawText, refEl } = item;
+    if (el.dataset.typedDone === '1') {
+      if (onDone) onDone();
+      return;
+    }
+    el.dataset.typedDone = '1';
+    el.classList.add('is-typing');
+
+    let i = 0;
+    function step(){
+      i += 1;
+      el.textContent = rawText.slice(0, i);
+      if (i < rawText.length) {
+        const ch = rawText[i - 1];
+        const delay = (ch === '.' || ch === ',' || ch === ';') ? speedMs * 4 : speedMs;
+        window.setTimeout(step, delay);
+      } else {
+        if (refEl) {
+          el.appendChild(document.createTextNode(' '));
+          el.appendChild(refEl);
+        }
+        window.setTimeout(() => {
+          el.classList.remove('is-typing');
+          el.style.minHeight = '';
+          if (onDone) onDone();
+        }, 450);
+      }
+    }
+    step();
+  }
+
+  const prayerItem = items.find((x) => x.el.classList.contains('opening-prayer'));
+  const verseItem  = items.find((x) => x.el.classList.contains('verse'));
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+
+        if (entry.target === prayerItem?.el) {
+          typeElement(prayerItem, 24, () => {
+            if (verseItem && verseItem.el.dataset.typedDone !== '1') {
+              const rect = verseItem.el.getBoundingClientRect();
+              if (rect.top < window.innerHeight * 0.9) {
+                typeElement(verseItem, 18);
+              }
+            }
+          });
+        } else if (entry.target === verseItem?.el) {
+          const startVerse = () => typeElement(verseItem, 18);
+          if (prayerItem && prayerItem.el.dataset.typedDone !== '1') {
+            // Wait briefly if user scrolled fast past prayer
+            window.setTimeout(startVerse, 350);
+          } else {
+            startVerse();
+          }
+        }
+      });
+    },
+    { threshold: 0.25 }
+  );
+
+  items.forEach((item) => observer.observe(item.el));
+})();
 renderWishes();
