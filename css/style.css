@@ -264,109 +264,125 @@ img{ max-width:100%; display:block; }
   margin:2.25rem auto;
 }
 
-/* ---- HERO, MONOGRAM & VERSE ---- */
-.section--hero{ padding-top:3.25rem; }
+/* ---- HERO, MONOGRAM & VERSE (MATCHING REFERENCE) ---- */
+.section--hero{
+  padding:3.35rem 1.35rem 3.25rem;
+  min-height:680px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.hero__inner{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:410px;
+}
+
+/* Scalloped / pennant top trim like the reference */
+.hero-top-trim{
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:24px;
+  z-index:3;
+  pointer-events:none;
+  background:
+    linear-gradient(to bottom, var(--maroon) 0 8px, transparent 8px) top / 100% 100% no-repeat,
+    conic-gradient(from 135deg at 50% 0, var(--maroon) 90deg, transparent 0) 0 6px / 22px 18px repeat-x;
+  opacity:.92;
+}
+
+/* Side floral clusters */
+.hero-floral{
+  position:absolute;
+  top:18px;
+  width:132px;
+  max-width:34%;
+  height:auto;
+  pointer-events:none;
+  z-index:1;
+  filter:drop-shadow(0 6px 10px rgba(58,42,42,.14));
+}
+
+.hero-floral--left{
+  left:-14px;
+}
+
+.hero-floral--right{
+  right:-14px;
+  transform:scaleX(-1);
+}
 
 .qa-monogram{
-  width:118px;
-  max-width:140px;
+  width:96px;
   height:auto;
-  margin:0 auto 1.35rem;
+  margin:0 auto 1.15rem;
 }
 
 .opening-prayer{
+  font-family:var(--font-serif);
   font-style:italic;
-  font-size:.96rem;
-  color:#524646;
-  margin-bottom:1rem;
-}
-
-.botanical-sprig{
-  width:68px;
-  height:auto;
-  margin:0.5rem auto 1.25rem;
-}
-
-.botanical-sprig--bottom{
-  width:64px;
-  margin:1.75rem auto 0;
+  font-size:1.03rem;
+  line-height:1.58;
+  color:#4A3A3A;
+  max-width:310px;
+  margin:0 auto 1.65rem;
 }
 
 .verse-pill{
-  background:rgba(157, 154, 132, 0.78);
+  background:rgba(138, 132, 108, 0.72);
   color:#FAF7F0;
-  padding:1.35rem 1.25rem;
-  border-radius:28px;
-  margin-bottom:1.5rem;
+  padding:1.45rem 1.35rem;
+  border-radius:34px;
+  margin:0 auto 2.35rem;
+  max-width:370px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
 }
 
 .verse{
+  font-family:var(--font-serif);
   font-style:italic;
-  font-size:.94rem;
-  line-height:1.55;
-  margin-bottom:.45rem;
+  font-size:.98rem;
+  line-height:1.46;
+  margin:0;
 }
 
 .verse__ref{
+  display:block;
+  margin-top:.15rem;
   font-style:italic;
-  font-size:.85rem;
+  font-size:.95rem;
   color:#FAF7F0;
 }
 
 .greeting{
-  font-size:.98rem;
-  color:#4A3E3E;
-}
-
-/* ---- COUPLE (MAROON BAND) ---- */
-.person-block{ margin:0 auto; }
-
-.lace-frame-box{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:100%;
-  max-width:220px;
-  aspect-ratio:3 / 4;
-  margin:0 auto 1.1rem;
-}
-
-.lace-frame-img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-}
-
-.person__name{
-  font-family:var(--font-script);
-  font-size:2.15rem;
-  font-weight:400;
-  color:var(--cream);
-  line-height:1.15;
-  margin-bottom:.35rem;
-}
-
-.person__parents-label{
-  font-style:italic;
-  font-size:.9rem;
-  color:var(--gold-soft);
-  margin-bottom:.2rem;
-}
-
-.person__meta{
-  font-size:.9rem;
-  color:var(--cream);
+  font-family:var(--font-serif);
+  font-size:1.05rem;
   line-height:1.45;
+  color:#3E3030;
+  max-width:335px;
+  margin:0 auto;
 }
 
-.ampersand{
-  font-family:var(--font-script);
-  font-size:2.4rem;
-  color:var(--cream);
-  margin:1.5rem auto;
-  line-height:1;
+@media (max-width: 420px){
+  .hero-floral{
+    width:108px;
+  }
+  .opening-prayer{
+    font-size:.96rem;
+    max-width:270px;
+  }
+  .verse-pill{
+    padding:1.25rem 1.05rem;
+    border-radius:28px;
+  }
+  .verse{
+    font-size:.92rem;
+  }
 }
-
 /* ---- DETAIL KEGIATAN (CREAM BAND) ---- */
 .section--details .section__title{
   font-style:italic;
