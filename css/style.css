@@ -256,10 +256,10 @@ img{ max-width:100%; display:block; }
   margin:2.25rem auto;
 }
 
-/* ---- HERO, MONOGRAM & VERSE ---- */
+/* ---- HERO, MONOGRAM & VERSE (BIGGER QA + BIGGER FLORALS) ---- */
 .section--hero{
   position:relative;
-  padding:3.4rem 1.35rem 3.2rem;
+  padding:3.55rem 1.35rem 3.25rem;
   min-height:680px;
   display:flex;
   align-items:center;
@@ -271,7 +271,7 @@ img{ max-width:100%; display:block; }
   position:relative;
   z-index:2;
   width:100%;
-  max-width:390px;
+  max-width:410px;
 }
 
 /* Cross-browser maroon top strip with cream downward triangles */
@@ -280,7 +280,7 @@ img{ max-width:100%; display:block; }
   top:0;
   left:0;
   right:0;
-  height:24px;
+  height:26px;
   z-index:4;
   pointer-events:none;
   background-color:var(--maroon);
@@ -294,9 +294,9 @@ img{ max-width:100%; display:block; }
 
 .hero-floral{
   position:absolute;
-  top:20px;
-  width:108px;
-  max-width:28%;
+  top:16px;
+  width:148px;
+  max-width:38%;
   height:auto;
   object-fit:contain;
   pointer-events:none;
@@ -304,13 +304,13 @@ img{ max-width:100%; display:block; }
   filter:drop-shadow(0 5px 9px rgba(58,42,42,.16));
 }
 
-.hero-floral--left{ left:-4px; }
-.hero-floral--right{ right:-4px; transform:scaleX(-1); }
+.hero-floral--left{ left:-14px; }
+.hero-floral--right{ right:-14px; transform:scaleX(-1); }
 
 .qa-monogram{
-  width:86px;
+  width:128px;
   height:auto;
-  margin:0 auto 1.05rem;
+  margin:0 auto 1.25rem;
 }
 
 .opening-prayer{
@@ -319,8 +319,8 @@ img{ max-width:100%; display:block; }
   font-size:1rem;
   line-height:1.52;
   color:#4A3A3A;
-  max-width:275px;
-  margin:0 auto 1.55rem;
+  max-width:235px;
+  margin:0 auto 1.6rem;
 }
 
 .verse-pill{
@@ -360,12 +360,19 @@ img{ max-width:100%; display:block; }
 
 @media (max-width: 420px){
   .hero-floral{
-    width:92px;
-    top:24px;
+    width:124px;
+    top:18px;
+  }
+  .hero-floral--left{ left:-16px; }
+  .hero-floral--right{ right:-16px; }
+
+  .qa-monogram{
+    width:108px;
+    margin-bottom:1.05rem;
   }
   .opening-prayer{
     font-size:.93rem;
-    max-width:235px;
+    max-width:205px;
   }
   .verse-pill{
     padding:1.15rem .95rem;
